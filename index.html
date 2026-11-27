@@ -1,0 +1,3048 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f5">
+    <meta name="description" content="A friendly place to listen to everyday American English and practice speaking at your own pace.">
+    <title>Say It Slow — American English practice</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+        color: #233d36;
+        background: #f6f7f5;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        --ink: #233d36;
+        --muted: #5e7069;
+        --green: #376b59;
+        --line: #dce4df;
+        --paper: #fff;
+        --soft-green: #f0f4f1;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        padding: 22px 24px 48px;
+        background:
+          radial-gradient(ellipse at 10% 0%, rgb(219 232 211 / 80%), transparent 38rem),
+          radial-gradient(ellipse at 100% 30%, rgb(236 226 204 / 36%), transparent 32rem),
+          #f4f4ec;
+      }
+
+      button,
+      select {
+        font: inherit;
+      }
+
+      .page {
+        width: min(100%, 980px);
+        margin: 0 auto;
+      }
+
+      .topbar,
+      .brand,
+      .top-note,
+      .practice-heading,
+      .section-heading,
+      .listen-row,
+      .footer-row {
+        display: flex;
+        align-items: center;
+      }
+
+      .topbar,
+      .practice-heading,
+      .section-heading,
+      .listen-row,
+      .footer-row {
+        justify-content: space-between;
+      }
+
+      .topbar {
+        min-height: 54px;
+        margin-bottom: 38px;
+      }
+
+      .brand {
+        gap: 11px;
+        color: var(--ink);
+        font-size: 1rem;
+        font-weight: 750;
+        letter-spacing: -0.04em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        align-items: center;
+        justify-items: center;
+        border: 1px solid #cfe0d0;
+        border-radius: 14px;
+        background: linear-gradient(145deg, #e5f1df, #d2e7d5);
+        font-size: 1.15rem;
+      }
+
+      .top-note,
+      .level-tag {
+        gap: 8px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+
+      .top-note {
+        gap: 8px;
+      }
+
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #6d9d54;
+      }
+
+      .hero {
+        max-width: 760px;
+        margin-bottom: 34px;
+      }
+
+      .eyebrow {
+        margin: 0 0 14px;
+        color: var(--green);
+        font-size: 0.77rem;
+        font-weight: 750;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        color: var(--ink);
+        font-size: clamp(2.8rem, 7vw, 4.7rem);
+        font-weight: 720;
+        letter-spacing: -0.075em;
+        line-height: 1.02;
+      }
+
+      .hero-copy {
+        max-width: 55ch;
+        margin: 20px 0 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.7;
+      }
+
+      .practice-card {
+        overflow: hidden;
+        border: 1px solid rgb(217 227 218 / 90%);
+        border-radius: 26px;
+        background: var(--paper);
+        box-shadow: 0 26px 75px rgb(43 66 48 / 10%), 0 2px 6px rgb(43 66 48 / 3%);
+      }
+
+      .practice-heading {
+        min-height: 78px;
+        padding: 16px clamp(20px, 4vw, 38px);
+        border-bottom: 1px solid #e7ebe2;
+        background: linear-gradient(100deg, #fffefa, #fafbf6);
+      }
+
+      .steps {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 7px;
+        margin: 0;
+        padding: 0;
+        color: var(--muted);
+        list-style: none;
+      }
+
+      .steps li {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 10px;
+        border-radius: 99px;
+        background: #f0f4ed;
+        font-size: 0.78rem;
+        font-weight: 650;
+      }
+
+      .steps li::before {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #72a27b;
+        content: "";
+      }
+
+      .level-tag {
+        padding: 7px 11px;
+        border: 1px solid #e0e8db;
+        border-radius: 99px;
+        background: #f8f9f4;
+        white-space: nowrap;
+      }
+
+      .practice-body {
+        padding: clamp(24px, 6vw, 50px);
+      }
+
+      .section-heading {
+        gap: 16px;
+        align-items: flex-end;
+        margin-bottom: 24px;
+      }
+
+      .section-label {
+        margin: 0 0 6px;
+        color: var(--muted);
+        font-size: 0.79rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .section-title {
+        margin: 0;
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+
+      .mode-switch {
+        display: inline-flex;
+        flex: 0 0 auto;
+        gap: 4px;
+        padding: 4px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: #f0f3ed;
+      }
+
+      .mode-button {
+        min-height: 36px;
+        padding: 0 12px;
+        border-radius: 9px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .mode-button:hover:not(:disabled) {
+        transform: none;
+        background: #e9eee4;
+      }
+
+      .mode-button.active,
+      .mode-button.active:hover:not(:disabled) {
+        background: #fff;
+        color: var(--ink);
+        box-shadow: 0 2px 7px rgb(21 59 52 / 12%);
+      }
+
+      .lesson-selectors {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin: 0 0 24px;
+      }
+
+      .level-filter {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin: -8px 0 20px;
+      }
+
+      .level-filter label {
+        color: var(--muted);
+        font-size: 0.83rem;
+        font-weight: 700;
+      }
+
+      .level-filter select {
+        min-height: 40px;
+        padding: 0 30px 0 11px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.86rem;
+      }
+
+      .level-explainer {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .word-tools {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      #word-tools[hidden] {
+        display: none;
+      }
+
+      .saved-words-control {
+        display: grid;
+        gap: 7px;
+        color: var(--muted);
+        font-size: 0.79rem;
+        font-weight: 700;
+      }
+
+      .saved-words-control select {
+        min-height: 40px;
+        padding: 0 28px 0 10px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: var(--paper);
+        color: var(--ink);
+        font: inherit;
+        font-weight: 500;
+      }
+
+      .save-word-button {
+        min-height: 40px;
+        padding: 0 13px;
+        font-size: 0.83rem;
+      }
+
+      .save-word-button[aria-pressed="true"] {
+        border-color: #9ebd88;
+        background: #e8f0df;
+        color: #295335;
+      }
+
+      .saved-word-count {
+        margin: 0 0 0 auto;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+
+      .lesson-select-label {
+        display: grid;
+        gap: 7px;
+      }
+
+      .lesson-select-label[hidden] {
+        display: none;
+      }
+
+      .conversation-prompt {
+        margin-bottom: 20px;
+        padding: 18px 20px;
+        border: 1px solid #e1e9d8;
+        border-radius: 14px;
+        background: #fff;
+      }
+
+      .conversation-prompt[hidden] {
+        display: none;
+      }
+
+      .conversation-label,
+      .response-label {
+        margin-bottom: 8px;
+      }
+
+      .conversation-text {
+        margin: 0;
+        color: var(--ink);
+        font-size: 1.08rem;
+        line-height: 1.55;
+      }
+
+      .speech-guide {
+        margin-top: 20px;
+        padding: 14px 17px;
+        border-left: 3px solid #78a981;
+        border-radius: 0 11px 11px 0;
+        background: #edf3e8;
+      }
+
+      .speech-guide-summary {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 7px;
+        cursor: pointer;
+        list-style: none;
+        color: #435c4c;
+        font-size: 0.85rem;
+      }
+
+      .speech-guide-summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .speech-guide-summary::after {
+        margin-left: auto;
+        color: var(--green);
+        content: "+";
+        font-weight: 750;
+      }
+
+      .speech-guide[open] .speech-guide-summary::after {
+        content: "−";
+      }
+
+      .speech-guide-label {
+        margin: 0;
+        color: var(--green);
+      }
+
+      .speech-guide-text {
+        margin: 0;
+        color: #435c4c;
+        font-size: 0.91rem;
+        line-height: 1.6;
+      }
+
+      .speech-focus {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 7px;
+        margin: 0 0 8px;
+        color: #435c4c;
+        font-size: 0.85rem;
+      }
+
+      .speech-focus-label {
+        color: var(--green);
+        font-weight: 750;
+      }
+
+      .speech-focus-example {
+        font-weight: 750;
+      }
+
+      .speech-source-note {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 0.77rem;
+        line-height: 1.5;
+      }
+
+      .vocabulary-select {
+        min-height: 48px;
+        max-width: 100%;
+        padding: 0 38px 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+        color: var(--ink);
+        box-shadow: 0 1px 2px rgb(21 59 52 / 3%);
+      }
+
+      .vocabulary-select:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #85b99b;
+        outline-offset: 3px;
+      }
+
+      .vocabulary-panel {
+        padding: clamp(24px, 5vw, 42px);
+        border: 1px solid #e1e9de;
+        border-radius: 20px;
+        background:
+          radial-gradient(ellipse at 100% 0%, rgb(231 240 223 / 70%), transparent 28rem),
+          #f7f8f2;
+      }
+
+      .word-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+
+      .phrase-chip {
+        padding: 6px 10px;
+        border: 1px solid #e2e9db;
+        border-radius: 99px;
+        background: #fff;
+        color: #52685b;
+        font-size: 0.76rem;
+        font-weight: 650;
+      }
+
+      .word {
+        margin: 0;
+        color: var(--ink);
+        font-size: clamp(2rem, 5vw, 3.1rem);
+        font-weight: 700;
+        letter-spacing: -0.055em;
+        line-height: 1.28;
+      }
+
+      .word.sentence {
+        font-size: clamp(1.35rem, 3.8vw, 2rem);
+        letter-spacing: -0.035em;
+        line-height: 1.45;
+      }
+
+      .word-meaning {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 1.02rem;
+        line-height: 1.6;
+      }
+
+      .listen-row {
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 26px;
+      }
+
+      .button-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      button {
+        display: inline-flex;
+        min-height: 47px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 0 17px;
+        border: 1px solid transparent;
+        border-radius: 13px;
+        background: var(--green);
+        color: #fff;
+        cursor: pointer;
+        font-size: 0.92rem;
+        font-weight: 700;
+        box-shadow: 0 2px 5px rgb(21 59 52 / 8%);
+        transition: background 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+      }
+
+      button:hover:not(:disabled) {
+        transform: translateY(-1px);
+        background: #12664c;
+        box-shadow: 0 5px 12px rgb(21 59 52 / 12%);
+      }
+
+      button.secondary {
+        border-color: var(--line);
+        background: #fff;
+        color: var(--ink);
+        box-shadow: 0 1px 3px rgb(21 59 52 / 4%);
+      }
+
+      button.secondary:hover:not(:disabled) {
+        background: #f1f5eb;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+
+      button[hidden] {
+        display: none;
+      }
+
+      .speed-control,
+      .voice-control,
+      .voice-row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .voice-settings {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #e0e7dc;
+        border-radius: 13px;
+        background: rgb(255 255 255 / 70%);
+      }
+
+      .voice-settings summary {
+        width: fit-content;
+        color: #426258;
+        cursor: pointer;
+        font-size: 0.84rem;
+        font-weight: 700;
+      }
+
+      .voice-settings summary:hover {
+        color: var(--green);
+      }
+
+      .voice-settings-body {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 13px 22px;
+        padding-top: 15px;
+      }
+
+      .speed-control,
+      .voice-control {
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .speed-control select,
+      .voice-control select {
+        min-height: 38px;
+        max-width: 250px;
+        padding: 0 26px 0 10px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: #fff;
+        color: var(--ink);
+      }
+
+      .voice-note {
+        width: 100%;
+        margin: -4px 0 0;
+        color: var(--muted);
+        font-size: 0.79rem;
+        line-height: 1.5;
+      }
+
+      .voice-row {
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .voice-refresh {
+        min-height: 38px;
+        padding: 0 11px;
+        font-size: 0.8rem;
+      }
+
+      .status {
+        min-height: 1.5em;
+        margin: 20px 0 0;
+        padding: 12px 15px;
+        border: 1px solid #e1e9de;
+        border-radius: 12px;
+        background: #fffefa;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      .status[data-kind="error"] {
+        border-color: #f0d7d2;
+        background: #fff7f5;
+        color: #a33131;
+      }
+
+      .status[data-kind="success"] {
+        border-color: #d6e8d8;
+        background: #f5faf3;
+        color: #17633c;
+      }
+
+      .recording-playback {
+        display: block;
+        width: min(100%, 440px);
+        margin-top: 18px;
+      }
+
+      .recording-playback[hidden] {
+        display: none;
+      }
+
+      .footnote {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        max-width: 760px;
+        margin: 22px auto 0;
+        color: var(--muted);
+        font-size: 0.83rem;
+        line-height: 1.6;
+      }
+
+      .footnote-mark {
+        flex: 0 0 auto;
+        color: var(--green);
+        font-weight: 800;
+      }
+
+      .journey-card,
+      .grammar-card {
+        margin-bottom: 22px;
+        padding: clamp(22px, 4vw, 34px);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--paper);
+        box-shadow: 0 12px 35px rgb(43 66 48 / 6%);
+      }
+
+      .journey-header,
+      .journey-stats,
+      .path-progress-heading,
+      .unit-card,
+      .grammar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .journey-header {
+        align-items: flex-start;
+        margin-bottom: 22px;
+      }
+
+      .journey-title,
+      .grammar-title {
+        margin: 0;
+        font-size: clamp(1.35rem, 3vw, 1.7rem);
+        letter-spacing: -0.045em;
+      }
+
+      .journey-copy {
+        max-width: 52ch;
+        margin: 7px 0 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      .journey-stats {
+        flex: 0 0 auto;
+        gap: 9px;
+      }
+
+      .journey-stat {
+        min-width: 80px;
+        padding: 9px 11px;
+        border: 1px solid #e6ebe2;
+        border-radius: 12px;
+        background: #fafbf7;
+        text-align: center;
+      }
+
+      .journey-stat strong,
+      .journey-stat span {
+        display: block;
+      }
+
+      .journey-stat strong {
+        color: var(--ink);
+        font-size: 1rem;
+      }
+
+      .journey-stat span {
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 0.7rem;
+      }
+
+      .path-levels {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 17px;
+      }
+
+      .path-level-button {
+        min-height: 36px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .path-level-button[aria-pressed="true"] {
+        border-color: #b7d0b4;
+        background: #edf4e9;
+        color: var(--ink);
+      }
+
+      .path-progress {
+        margin-bottom: 14px;
+      }
+
+      .path-progress-heading {
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-size: 0.79rem;
+        font-weight: 650;
+      }
+
+      .progress-track {
+        height: 8px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #e9eee6;
+      }
+
+      .progress-fill {
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #6ea678, #16785c);
+        transition: width 180ms ease;
+      }
+
+      .path-units {
+        display: grid;
+        gap: 9px;
+      }
+
+      .unit-card {
+        padding: 13px 15px;
+        border: 1px solid #e7ebe3;
+        border-radius: 13px;
+        background: #fff;
+      }
+
+      .unit-card.is-complete {
+        border-color: #d7e8d4;
+        background: #f7fbf4;
+      }
+
+      .unit-copy {
+        min-width: 0;
+      }
+
+      .unit-copy strong {
+        display: block;
+        color: var(--ink);
+        font-size: 0.91rem;
+      }
+
+      .unit-copy span {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        line-height: 1.45;
+      }
+
+      .unit-start {
+        min-height: 37px;
+        flex: 0 0 auto;
+        padding: 0 12px;
+        font-size: 0.79rem;
+      }
+
+      .grammar-card {
+        padding: clamp(20px, 4vw, 30px);
+      }
+
+      .grammar-header {
+        align-items: flex-start;
+        margin-bottom: 18px;
+      }
+
+      .grammar-question {
+        margin: 0 0 14px;
+        color: var(--ink);
+        font-size: 1.05rem;
+        font-weight: 650;
+        line-height: 1.55;
+      }
+
+      .grammar-choices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+
+      .grammar-choice {
+        min-height: 40px;
+        padding: 0 14px;
+        border-color: var(--line);
+        background: #fff;
+        color: var(--ink);
+        font-size: 0.85rem;
+      }
+
+      .grammar-choice:hover:not(:disabled) {
+        background: #f1f5eb;
+      }
+
+      .grammar-choice.is-correct {
+        border-color: #a9cba6;
+        background: #edf7e9;
+        color: #245c35;
+      }
+
+      .grammar-choice.is-incorrect {
+        border-color: #edc9c1;
+        background: #fff4f1;
+        color: #9c3d31;
+      }
+
+      .grammar-feedback {
+        min-height: 1.5em;
+        margin: 13px 0 0;
+        color: var(--muted);
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+
+      .grammar-feedback[data-kind="success"] {
+        color: #17633c;
+      }
+
+      .grammar-next {
+        min-height: 38px;
+        margin-top: 12px;
+        padding: 0 13px;
+        font-size: 0.82rem;
+      }
+
+      .lesson-complete-row {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 18px;
+      }
+
+      body {
+        background: #f6f7f5;
+      }
+
+      .page {
+        width: min(100%, 920px);
+      }
+
+      .topbar {
+        gap: 14px;
+        margin-bottom: 30px;
+        padding: 4px 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .brand-mark {
+        border-color: #d7e3da;
+        border-radius: 12px;
+        background: #e8f0ea;
+        color: var(--ink);
+      }
+
+      .site-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        margin-left: auto;
+      }
+
+      .site-nav a {
+        padding: 8px 11px;
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 0.83rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 140ms ease, color 140ms ease;
+      }
+
+      .site-nav a:hover,
+      .site-nav a:focus-visible {
+        background: #edf2ee;
+        color: var(--green);
+      }
+
+      .site-nav a:focus-visible {
+        outline: 2px solid #6b9b81;
+        outline-offset: 2px;
+      }
+
+      .top-note {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        font-size: 0.78rem;
+        white-space: nowrap;
+      }
+
+      .live-dot {
+        background: #6d9d54;
+        box-shadow: none;
+      }
+
+      .hero {
+        display: block;
+        max-width: 760px;
+        margin-bottom: 30px;
+        padding: 8px 0;
+      }
+
+      .hero-content {
+        max-width: 720px;
+      }
+
+      .hero .eyebrow,
+      .journey-header .eyebrow,
+      .grammar-header .eyebrow {
+        color: var(--green);
+      }
+
+      h1 {
+        font-size: clamp(2.6rem, 5vw, 3.8rem);
+        line-height: 1.08;
+      }
+
+      .hero-copy {
+        max-width: 58ch;
+        font-size: 1.02rem;
+        line-height: 1.7;
+      }
+
+      .journey-card {
+        border-color: #dfe6e1;
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 4px 16px rgb(36 57 47 / 4%);
+      }
+
+      .journey-title,
+      .grammar-title {
+        color: var(--ink);
+      }
+
+      .journey-stat:nth-child(1) {
+        border-color: #e1e8e3;
+        background: #f6f8f6;
+      }
+
+      .journey-stat:nth-child(2) {
+        border-color: #e1e8e3;
+        background: #f6f8f6;
+      }
+
+      .journey-stat:nth-child(3) {
+        border-color: #e1e8e3;
+        background: #f6f8f6;
+      }
+
+      .path-level-button {
+        min-height: 42px;
+        padding-inline: 17px;
+      }
+
+      .path-level-button[aria-pressed="true"] {
+        border-color: #7c9f8c;
+        background: #eaf1ec;
+        color: var(--ink);
+        box-shadow: none;
+      }
+
+      .progress-track {
+        height: 8px;
+        background: #edf0ed;
+      }
+
+      .progress-fill {
+        background: #6d9b7a;
+      }
+
+      .unit-card {
+        min-height: 72px;
+        border-color: #e2e8e3;
+        border-radius: 12px;
+        background: #fbfcfb;
+        transition: border-color 140ms ease;
+      }
+
+      .unit-card:hover {
+        border-color: #bdcfc2;
+      }
+
+      .unit-card.is-complete {
+        border-color: #cbdccf;
+        background: #f4f8f4;
+      }
+
+      .practice-card {
+        border-color: #dfe6e1;
+        border-radius: 20px;
+        box-shadow: 0 4px 18px rgb(36 57 47 / 5%);
+      }
+
+      .practice-heading {
+        border-bottom: 1px solid #e4e9e5;
+        background: #f5f8f5;
+      }
+
+      .steps li {
+        background: #e8f0e9;
+        color: #415e4f;
+      }
+
+      .steps li::before {
+        background: #79a27f;
+      }
+
+      .practice-heading .level-tag {
+        border-color: #dce5dd;
+        background: #fff;
+        color: #4a6557;
+      }
+
+      .vocabulary-panel {
+        border-color: #e1e8e2;
+        background: #f7f9f7;
+      }
+
+      .grammar-card {
+        border-color: #dfe6e1;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 4px 16px rgb(36 57 47 / 4%);
+      }
+
+      .grammar-choice {
+        border-radius: 12px;
+      }
+
+      .grammar-choice:hover:not(:disabled) {
+        border-color: #a9c1ae;
+      }
+
+      .status {
+        border-color: #e1e8e2;
+        background: #fff;
+      }
+
+      button:hover:not(:disabled) {
+        transform: none;
+        box-shadow: 0 2px 7px rgb(21 59 52 / 7%);
+      }
+
+      .topbar {
+        margin-bottom: 18px;
+      }
+
+      .hero {
+        margin-bottom: 18px;
+        padding: 0;
+      }
+
+      h1 {
+        font-size: clamp(2.4rem, 4.5vw, 3.2rem);
+      }
+
+      .hero-copy {
+        margin-top: 12px;
+        font-size: 0.96rem;
+        line-height: 1.55;
+      }
+
+      .journey-card,
+      .grammar-card {
+        margin-bottom: 14px;
+        padding: clamp(16px, 2.5vw, 24px);
+        border-radius: 16px;
+      }
+
+      .journey-header {
+        margin-bottom: 13px;
+      }
+
+      .journey-title,
+      .grammar-title {
+        font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+      }
+
+      .journey-copy {
+        margin-top: 4px;
+        font-size: 0.82rem;
+        line-height: 1.45;
+      }
+
+      .journey-stat {
+        min-width: 70px;
+        padding: 7px 9px;
+      }
+
+      .path-levels {
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .path-level-button {
+        min-height: 36px;
+        padding-inline: 13px;
+      }
+
+      .path-progress {
+        margin-bottom: 10px;
+      }
+
+      .path-progress-heading {
+        margin-bottom: 6px;
+      }
+
+      .path-units {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .unit-card {
+        min-height: 104px;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 9px;
+        padding: 11px;
+      }
+
+      .unit-copy span {
+        font-size: 0.74rem;
+      }
+
+      .unit-start {
+        min-height: 31px;
+        padding-inline: 9px;
+        font-size: 0.73rem;
+      }
+
+      .practice-card,
+      .grammar-card {
+        border-radius: 16px;
+      }
+
+      .practice-heading {
+        min-height: 58px;
+        padding: 11px clamp(16px, 3vw, 26px);
+      }
+
+      .practice-body {
+        padding: clamp(16px, 2.5vw, 22px);
+      }
+
+      .section-heading {
+        margin-bottom: 12px;
+      }
+
+      .section-title {
+        font-size: 1.18rem;
+      }
+
+      .lesson-selectors {
+        gap: 9px;
+        margin-bottom: 12px;
+      }
+
+      .lesson-select-label {
+        gap: 4px;
+      }
+
+      .vocabulary-select {
+        min-height: 42px;
+        padding-left: 12px;
+      }
+
+      .level-filter {
+        gap: 7px;
+        margin: -2px 0 10px;
+      }
+
+      .level-filter select {
+        min-height: 36px;
+      }
+
+      .level-explainer {
+        font-size: 0.72rem;
+      }
+
+      .word-tools {
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .saved-words-control select {
+        min-height: 36px;
+      }
+
+      .practice-options {
+        margin-bottom: 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+      }
+
+      .practice-options > summary {
+        padding: 9px 11px;
+        cursor: pointer;
+        list-style: none;
+        color: var(--green);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .practice-options > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .practice-options-body {
+        padding: 0 11px 1px;
+      }
+
+      .practice-options[open] > summary {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .save-word-button {
+        min-height: 36px;
+      }
+
+      .vocabulary-panel {
+        padding: clamp(15px, 2.5vw, 21px);
+        border-radius: 14px;
+      }
+
+      .word-meta {
+        gap: 6px;
+        margin-bottom: 9px;
+      }
+
+      .phrase-chip {
+        padding: 5px 8px;
+        font-size: 0.71rem;
+      }
+
+      .word-meaning {
+        margin-top: 6px;
+        font-size: 0.92rem;
+      }
+
+      .listen-row {
+        gap: 10px;
+        margin-top: 13px;
+      }
+
+      button {
+        min-height: 38px;
+        padding-inline: 13px;
+        font-size: 0.85rem;
+      }
+
+      .mode-button {
+        min-height: 34px;
+        padding-inline: 10px;
+      }
+
+      .voice-settings {
+        padding: 9px 11px;
+      }
+
+      .voice-settings-body {
+        gap: 10px 16px;
+        padding-top: 10px;
+      }
+
+      .status {
+        min-height: 0;
+        margin-top: 9px;
+        padding: 8px 10px;
+        font-size: 0.82rem;
+      }
+
+      .speech-guide {
+        margin-top: 10px;
+        padding: 9px 11px;
+      }
+
+      .speech-guide-text {
+        font-size: 0.84rem;
+      }
+
+      .speech-source-note {
+        margin-top: 4px;
+        font-size: 0.7rem;
+      }
+
+      .recording-playback {
+        margin-top: 9px;
+      }
+
+      .lesson-complete-row {
+        margin-top: 9px;
+      }
+
+      .grammar-header {
+        margin-bottom: 9px;
+      }
+
+      .grammar-question {
+        margin-bottom: 8px;
+      }
+
+      .grammar-feedback {
+        margin-top: 7px;
+      }
+
+      .grammar-next {
+        margin-top: 6px;
+      }
+
+      .footnote {
+        margin-top: 10px;
+        font-size: 0.74rem;
+        line-height: 1.45;
+      }
+
+      @media (max-width: 760px) {
+        .topbar {
+          flex-wrap: wrap;
+        }
+
+        .site-nav {
+          order: 3;
+          width: 100%;
+          margin: 0;
+        }
+
+        .path-units {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 16px 14px 30px;
+        }
+
+        h1 {
+          font-size: clamp(2.35rem, 10vw, 3.15rem);
+        }
+
+        .site-nav {
+          justify-content: space-between;
+        }
+
+        .site-nav a {
+          padding: 8px;
+          font-size: 0.78rem;
+        }
+
+        .journey-header {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .journey-stats {
+          justify-content: flex-start;
+        }
+
+        .journey-stat {
+          flex: 1;
+        }
+
+        .unit-card {
+          min-height: 0;
+          align-items: center;
+          flex-direction: row;
+          padding: 9px 0;
+          border: 0;
+          border-bottom: 1px solid #e6ebe7;
+          border-radius: 0;
+          background: transparent;
+        }
+
+        .unit-card.is-complete {
+          border-color: #e6ebe7;
+          background: transparent;
+        }
+
+        .unit-card:last-child {
+          border-bottom: 0;
+        }
+
+        .unit-copy strong {
+          font-size: 0.84rem;
+        }
+
+        .unit-copy span {
+          font-size: 0.72rem;
+        }
+
+        .unit-start {
+          padding-inline: 8px;
+          font-size: 0.7rem;
+          white-space: nowrap;
+        }
+
+        .path-units {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .grammar-header {
+          flex-direction: column;
+        }
+
+        .grammar-choices {
+          flex-direction: column;
+        }
+
+        .grammar-choice {
+          justify-content: flex-start;
+        }
+
+        .topbar {
+          margin-bottom: 30px;
+        }
+
+        .top-note {
+          font-size: 0;
+        }
+
+        .topbar {
+          row-gap: 6px;
+        }
+
+        .practice-heading {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 10px;
+          padding: 14px 18px;
+        }
+
+        .steps li {
+          gap: 5px;
+          padding: 6px 8px;
+          font-size: 0.72rem;
+        }
+
+        .practice-body {
+          padding: 24px 18px;
+        }
+
+        .section-heading {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .mode-switch {
+          align-self: stretch;
+        }
+
+        .mode-button {
+          flex: 1;
+        }
+
+        .vocabulary-select {
+          width: 100%;
+        }
+
+        .listen-row {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .button-group {
+          flex-direction: column;
+        }
+
+        .button-group button {
+          width: 100%;
+        }
+
+        .speed-control,
+        .voice-control {
+          justify-content: space-between;
+          width: 100%;
+        }
+
+        .voice-row {
+          justify-content: space-between;
+        }
+
+        .speed-control select,
+        .voice-control select {
+          flex: 1;
+          max-width: 220px;
+        }
+
+        .voice-settings-body {
+          align-items: stretch;
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .level-tag {
+          padding: 6px 8px;
+          font-size: 0.72rem;
+        }
+
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Say It Slow home">
+          <span class="brand-mark" aria-hidden="true">s.</span>
+          <span>say it slow</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#learning-path">Learning path</a>
+          <a href="#speaking-practice">Practice</a>
+          <a href="#grammar-practice">Grammar</a>
+        </nav>
+        <span class="top-note"><span class="live-dot" aria-hidden="true"></span> Practice at your pace</span>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-content">
+          <p class="eyebrow">Your everyday English practice</p>
+          <h1 id="page-title">Find your<br>speaking rhythm.</h1>
+          <p class="hero-copy">Listen, practice a reply, and replay your voice. Your accent is your own.</p>
+        </div>
+      </section>
+
+      <section class="journey-card" id="learning-path" aria-labelledby="journey-title">
+        <div class="journey-header">
+          <div>
+            <p class="eyebrow">Your learning path</p>
+            <h2 class="journey-title" id="journey-title">Small steps, real progress.</h2>
+            <p class="journey-copy" id="path-level-description">Build everyday basics with familiar words, short questions, and simple sentences.</p>
+          </div>
+          <div class="journey-stats" aria-label="Your learning stats">
+            <div class="journey-stat"><strong id="xp-count">0</strong><span>XP earned</span></div>
+            <div class="journey-stat"><strong id="streak-count">0</strong><span>day streak</span></div>
+            <div class="journey-stat"><strong id="completed-count">0</strong><span>lessons done</span></div>
+          </div>
+        </div>
+        <div class="path-levels" role="group" aria-label="Choose a learning path level">
+          <button class="path-level-button" type="button" data-path-level="A1" aria-pressed="true">A1</button>
+          <button class="path-level-button" type="button" data-path-level="A2" aria-pressed="false">A2</button>
+          <button class="path-level-button" type="button" data-path-level="B1" aria-pressed="false">B1</button>
+          <button class="path-level-button" type="button" data-path-level="B2" aria-pressed="false">B2</button>
+        </div>
+        <div class="path-progress">
+          <div class="path-progress-heading"><span id="path-level-label">A1 · Beginner</span><span id="path-progress-label">0 of 3 units</span></div>
+          <div class="progress-track" role="progressbar" id="path-progress-bar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+            <div class="progress-fill" id="path-progress-fill"></div>
+          </div>
+        </div>
+        <div class="path-units" id="path-units"></div>
+      </section>
+
+      <section class="practice-card" id="speaking-practice" aria-labelledby="practice-title">
+        <div class="practice-heading">
+          <ol class="steps" aria-label="Practice routine">
+            <li>Listen</li>
+            <li>Notice</li>
+            <li>Practice</li>
+            <li>Replay</li>
+          </ol>
+          <span class="level-tag">🇺🇸 American English</span>
+        </div>
+
+        <div class="practice-body">
+          <div class="section-heading">
+            <div>
+              <p class="section-label" id="practice-instruction">Choose a word to practice</p>
+              <h2 class="section-title" id="practice-title">Everyday English practice</h2>
+            </div>
+            <div class="mode-switch" role="group" aria-label="Practice type">
+              <button class="mode-button active" id="word-mode-button" type="button" aria-pressed="true">Words</button>
+              <button class="mode-button" id="sentence-mode-button" type="button" aria-pressed="false">Sentences</button>
+              <button class="mode-button" id="small-talk-mode-button" type="button" aria-pressed="false">Small talk</button>
+            </div>
+          </div>
+          <div class="lesson-selectors">
+            <label class="lesson-select-label" id="word-select-label">
+              <span class="section-label">Choose a word</span>
+              <select class="vocabulary-select" id="vocabulary-select" aria-label="Choose a vocabulary word">
+                <optgroup label="At a coffee shop">
+                  <option value="coffee">latte</option>
+                  <option value="coffee-decaf">decaf</option>
+                  <option value="coffee-recommendation">barista</option>
+                  <option value="coffee-here">oat milk</option>
+                  <option value="coffee-thanks">receipt</option>
+                  <option value="coffee-refill">refill</option>
+                </optgroup>
+                <optgroup label="Getting around">
+                  <option value="directions">intersection</option>
+                  <option value="travel-bus">bus stop</option>
+                  <option value="travel-train">platform</option>
+                  <option value="travel-walk">nearby</option>
+                  <option value="travel-lost">address</option>
+                  <option value="travel-transfer">transfer</option>
+                </optgroup>
+                <optgroup label="Meeting people">
+                  <option value="introduction">neighbor</option>
+                  <option value="people-name">introduction</option>
+                  <option value="people-from">hometown</option>
+                  <option value="people-repeat">conversation</option>
+                  <option value="people-pleasure">welcome</option>
+                  <option value="people-friend">acquaintance</option>
+                </optgroup>
+                <optgroup label="Eating out">
+                  <option value="restaurant">menu</option>
+                  <option value="food-menu">appetizer</option>
+                  <option value="food-vegetarian">vegetarian</option>
+                  <option value="food-water">beverage</option>
+                  <option value="food-recommendation">special</option>
+                  <option value="food-bill">bill</option>
+                </optgroup>
+                <optgroup label="Making plans">
+                  <option value="weekend">weekend</option>
+                  <option value="plans-movie">invitation</option>
+                  <option value="plans-time">schedule</option>
+                  <option value="plans-reschedule">available</option>
+                  <option value="plans-accept">cancel</option>
+                  <option value="plans-meetup">meetup</option>
+                </optgroup>
+                <optgroup label="Shopping">
+                  <option value="shopping-price">price</option>
+                  <option value="shopping-size">size</option>
+                  <option value="shopping-fitting">fitting room</option>
+                  <option value="shopping-color">cashier</option>
+                  <option value="shopping-thanks">discount</option>
+                  <option value="shopping-return">return</option>
+                </optgroup>
+                <optgroup label="Everyday help">
+                  <option value="help-charge">charger</option>
+                  <option value="help-wifi">password</option>
+                  <option value="help-door">entrance</option>
+                  <option value="help-wait">elevator</option>
+                  <option value="help-find">restroom</option>
+                  <option value="help-exit">exit</option>
+                </optgroup>
+                <optgroup label="Work and study">
+                  <option value="work-intro">colleague</option>
+                  <option value="work-repeat">deadline</option>
+                  <option value="work-question">assignment</option>
+                  <option value="work-feedback">feedback</option>
+                  <option value="work-thanks">meeting</option>
+                  <option value="work-project">project</option>
+                </optgroup>
+                <optgroup label="At a hotel">
+                  <option value="hotel-reservation">reservation</option>
+                  <option value="hotel-checkin">check-in</option>
+                  <option value="hotel-key">key card</option>
+                  <option value="hotel-luggage">luggage</option>
+                  <option value="hotel-checkout">checkout</option>
+                  <option value="hotel-towel">towel</option>
+                </optgroup>
+                <optgroup label="At a pharmacy">
+                  <option value="pharmacy-medicine">medicine</option>
+                  <option value="pharmacy-prescription">prescription</option>
+                  <option value="pharmacy-pain">headache</option>
+                  <option value="pharmacy-dose">dosage</option>
+                  <option value="pharmacy-allergy">allergy</option>
+                  <option value="pharmacy-bandage">bandage</option>
+                </optgroup>
+              </select>
+            </label>
+            <label class="lesson-select-label" id="sentence-select-label" hidden>
+              <span class="section-label">Choose a sentence</span>
+              <select class="vocabulary-select" id="sentence-select" aria-label="Choose a sentence to practice">
+                <optgroup label="At a coffee shop">
+                  <option value="coffee">Could I get a latte, please?</option>
+                  <option value="coffee-decaf">Do you have decaf coffee?</option>
+                  <option value="coffee-recommendation">What drink do you recommend?</option>
+                </optgroup>
+                <optgroup label="Getting around">
+                  <option value="directions">How do I get to the nearest intersection?</option>
+                  <option value="travel-bus">Where is the nearest bus stop?</option>
+                  <option value="travel-train">Which platform does the train leave from?</option>
+                </optgroup>
+                <optgroup label="Meeting people">
+                  <option value="introduction">Hi, I'm Alex. It's nice to meet you.</option>
+                  <option value="people-name">Could you tell me your name again?</option>
+                  <option value="people-from">What is your hometown like?</option>
+                </optgroup>
+                <optgroup label="Eating out">
+                  <option value="restaurant">Could we see the menu, please?</option>
+                  <option value="food-menu">Could we have another minute to choose?</option>
+                  <option value="food-vegetarian">Do you have any vegetarian dishes?</option>
+                </optgroup>
+                <optgroup label="Making plans">
+                  <option value="weekend">Are you free this weekend?</option>
+                  <option value="plans-movie">Would you like to see a movie?</option>
+                  <option value="plans-time">What time works for your schedule?</option>
+                </optgroup>
+                <optgroup label="Shopping">
+                  <option value="shopping-price">How much does this cost?</option>
+                  <option value="shopping-size">Do you have this in another size?</option>
+                  <option value="shopping-fitting">Where is the fitting room?</option>
+                </optgroup>
+                <optgroup label="Everyday help">
+                  <option value="help-charge">Where can I charge my phone?</option>
+                  <option value="help-wifi">Could I have the Wi-Fi password?</option>
+                  <option value="help-find">Excuse me, where is the restroom?</option>
+                </optgroup>
+                <optgroup label="Work and study">
+                  <option value="work-intro">I work with a great team.</option>
+                  <option value="work-repeat">When is the deadline?</option>
+                  <option value="work-question">I have a question about this assignment.</option>
+                </optgroup>
+                <optgroup label="At a hotel">
+                  <option value="hotel-reservation">I have a reservation for tonight.</option>
+                  <option value="hotel-checkin">What time is check-in?</option>
+                  <option value="hotel-key">My key card isn't working.</option>
+                </optgroup>
+                <optgroup label="At a pharmacy">
+                  <option value="pharmacy-medicine">Where can I find cold medicine?</option>
+                  <option value="pharmacy-prescription">I need to pick up a prescription.</option>
+                  <option value="pharmacy-allergy">I have a question about this allergy medicine.</option>
+                </optgroup>
+              </select>
+            </label>
+            <label class="lesson-select-label" id="small-talk-select-label" hidden>
+              <span class="section-label">Choose a conversation</span>
+              <select class="vocabulary-select" id="small-talk-select" aria-label="Choose a small-talk conversation">
+                <optgroup label="Meeting people">
+                  <option value="introductions">Introducing yourself</option>
+                  <option value="new-neighbor">Meeting a neighbor</option>
+                </optgroup>
+                <optgroup label="Everyday conversation">
+                  <option value="weather">Talking about the weather</option>
+                  <option value="weekend-plans">Talking about weekend plans</option>
+                  <option value="hobbies">Talking about hobbies</option>
+                  <option value="hometown">Talking about your hometown</option>
+                  <option value="food">Talking about food</option>
+                  <option value="movies">Talking about movies</option>
+                  <option value="pets">Talking about pets</option>
+                </optgroup>
+                <optgroup label="Work and events">
+                  <option value="work">Making small talk at work</option>
+                  <option value="event">Meeting someone at an event</option>
+                </optgroup>
+                <optgroup label="Travel">
+                  <option value="travel">Talking while traveling</option>
+                </optgroup>
+              </select>
+            </label>
+          </div>
+          <details class="practice-options">
+            <summary>Filters and saved words</summary>
+            <div class="practice-options-body">
+              <div class="level-filter">
+                <label for="level-select">Approx. CEFR level</label>
+                <select id="level-select" aria-label="Filter practice lessons by CEFR level">
+                  <option value="A1">A1 · Beginner</option>
+                  <option value="A2">A2 · Elementary</option>
+                  <option value="B1">B1 · Intermediate</option>
+                  <option value="B2">B2 · Upper intermediate</option>
+                  <option value="all">All levels</option>
+                </select>
+                <p class="level-explainer">Approximate guides, not a placement test.</p>
+              </div>
+
+              <div class="word-tools" id="word-tools">
+                <label class="saved-words-control" for="word-filter-select">
+                  Your word list
+                  <select id="word-filter-select" aria-label="Show all vocabulary or saved words">
+                    <option value="all">All words</option>
+                    <option value="saved">Saved words</option>
+                  </select>
+                </label>
+                <button class="secondary save-word-button" id="save-word-button" type="button" aria-pressed="false">☆ Save this word</button>
+                <p class="saved-word-count" id="saved-word-count" role="status" aria-live="polite">0 words saved</p>
+              </div>
+            </div>
+          </details>
+
+          <div class="vocabulary-panel">
+            <div class="word-meta" aria-label="Lesson details">
+              <span class="phrase-chip" id="situation-chip">At a coffee shop</span>
+              <span class="phrase-chip" id="lesson-type-chip">Vocabulary</span>
+              <span class="phrase-chip" id="lesson-level-chip">A1 · Beginner</span>
+              <span class="phrase-chip" id="lesson-count">Word 1 of 60</span>
+            </div>
+            <div class="conversation-prompt" id="conversation-prompt" hidden>
+              <p class="conversation-label">They say</p>
+              <p class="conversation-text" id="conversation-text"></p>
+            </div>
+            <p class="section-label response-label" id="response-label">Practice this word</p>
+            <p class="word" id="target-word">latte</p>
+            <p class="word-meaning" id="word-meaning">Coffee with espresso and steamed milk</p>
+
+            <div class="listen-row">
+              <div class="button-group">
+                <button id="listen-button" type="button"><span aria-hidden="true">▶</span> Hear the word</button>
+                <button id="record-button" class="secondary" type="button"><span aria-hidden="true">●</span> Record my voice</button>
+                <button id="stop-button" class="secondary" type="button" disabled hidden><span aria-hidden="true">■</span> Stop recording</button>
+              </div>
+              <details class="voice-settings">
+                <summary>Voice and pace settings</summary>
+                <div class="voice-settings-body">
+                  <label class="speed-control" for="speed-select">
+                    Speaking pace
+                    <select id="speed-select" aria-label="Playback speed">
+                      <option value="0.82">Slow practice</option>
+                      <option value="0.96" selected>Natural</option>
+                      <option value="1.04">Everyday pace</option>
+                    </select>
+                  </label>
+                  <div class="voice-row">
+                    <label class="voice-control" for="voice-select">
+                      Practice voice
+                      <select id="voice-select" aria-label="Choose an English practice voice">
+                        <option value="">Automatic · best available</option>
+                      </select>
+                    </label>
+                    <button class="secondary voice-refresh" id="refresh-voices-button" type="button">Refresh voices</button>
+                  </div>
+                  <p class="voice-note" id="voice-note">Choose a natural U.S. English voice from your browser's voice list.</p>
+                </div>
+              </details>
+            </div>
+
+            <p class="status" id="status" role="status" aria-live="polite">Listen, record yourself, then replay.</p>
+
+            <details class="speech-guide" id="speech-guide">
+              <summary class="speech-guide-summary">
+                <span class="section-label speech-guide-label">Speaking tip</span>
+                <span class="speech-focus-label" id="speech-focus-label">Word stress</span>
+                <span aria-hidden="true">·</span>
+                <span class="speech-focus-example" id="speech-focus-example">Listen for the strong syllable</span>
+              </summary>
+              <p class="speech-guide-text" id="speech-tip">Listen to the example, notice the strong syllable, record yourself, then replay your voice.</p>
+              <p class="speech-source-note" id="speech-source-note"></p>
+            </details>
+
+            <audio class="recording-playback" id="recording-playback" aria-label="Play your voice recording" controls hidden></audio>
+            <div class="lesson-complete-row">
+              <button class="secondary" id="complete-lesson-button" type="button">Mark lesson complete · +10 XP</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grammar-card" id="grammar-practice" aria-labelledby="grammar-title">
+        <div class="grammar-header">
+          <div>
+            <p class="eyebrow">Quick grammar practice</p>
+            <h2 class="grammar-title" id="grammar-title">Grammar in a minute</h2>
+          </div>
+          <span class="level-tag" id="grammar-level-tag">A1 · Beginner</span>
+        </div>
+        <p class="grammar-question" id="grammar-question"></p>
+        <div class="grammar-choices" id="grammar-choices" role="group" aria-label="Choose the correct answer"></div>
+        <p class="grammar-feedback" id="grammar-feedback" role="status" aria-live="polite"></p>
+        <button class="secondary grammar-next" id="grammar-next-button" type="button">Next question</button>
+      </section>
+
+      <p class="footnote"><span class="footnote-mark" aria-hidden="true">✳</span><span>Microphone access may need permission. Recordings stay in this browser session, are never uploaded, and are not scored.</span></p>
+    </main>
+
+    <script>
+      const lessons = {
+        coffee: { situation: "At a coffee shop", word: "latte", meaning: "Coffee with espresso and steamed milk" },
+        "coffee-decaf": { situation: "At a coffee shop", word: "decaf", meaning: "Coffee with most of its caffeine removed" },
+        "coffee-recommendation": { situation: "At a coffee shop", word: "barista", meaning: "Person who prepares and serves coffee" },
+        "coffee-here": { situation: "At a coffee shop", word: "oat milk", meaning: "Plant-based milk made from oats" },
+        "coffee-thanks": { situation: "At a coffee shop", word: "receipt", meaning: "Printed record of a purchase" },
+        "coffee-refill": { situation: "At a coffee shop", word: "refill", meaning: "Another serving of a drink" },
+        directions: { situation: "Getting around", word: "intersection", meaning: "Place where two or more roads meet" },
+        "travel-bus": { situation: "Getting around", word: "bus stop", meaning: "Place where passengers get on or off a bus" },
+        "travel-train": { situation: "Getting around", word: "platform", meaning: "Raised area beside a train track" },
+        "travel-walk": { situation: "Getting around", word: "nearby", meaning: "Not far away" },
+        "travel-lost": { situation: "Getting around", word: "address", meaning: "Details that identify a location" },
+        "travel-transfer": { situation: "Getting around", word: "transfer", meaning: "Change from one bus or train to another" },
+        introduction: { situation: "Meeting people", word: "neighbor", meaning: "Person who lives nearby" },
+        "people-name": { situation: "Meeting people", word: "introduction", meaning: "First meeting or presentation of a person" },
+        "people-from": { situation: "Meeting people", word: "hometown", meaning: "Place where someone grew up" },
+        "people-repeat": { situation: "Meeting people", word: "conversation", meaning: "Talk between two or more people" },
+        "people-pleasure": { situation: "Meeting people", word: "welcome", meaning: "Friendly greeting for someone arriving" },
+        "people-friend": { situation: "Meeting people", word: "acquaintance", meaning: "Person you know but not very well" },
+        restaurant: { situation: "Eating out", word: "menu", meaning: "List of food and drinks available" },
+        "food-menu": { situation: "Eating out", word: "appetizer", meaning: "Small dish served before the main meal" },
+        "food-vegetarian": { situation: "Eating out", word: "vegetarian", meaning: "Person who does not eat meat" },
+        "food-water": { situation: "Eating out", word: "beverage", meaning: "Another word for a drink" },
+        "food-recommendation": { situation: "Eating out", word: "special", meaning: "Dish featured by a restaurant that day" },
+        "food-bill": { situation: "Eating out", word: "bill", meaning: "Amount owed for a meal" },
+        weekend: { situation: "Making plans", word: "weekend", meaning: "Saturday and Sunday" },
+        "plans-movie": { situation: "Making plans", word: "invitation", meaning: "Request to attend or join an activity" },
+        "plans-time": { situation: "Making plans", word: "schedule", meaning: "Plan of events and times" },
+        "plans-reschedule": { situation: "Making plans", word: "available", meaning: "Free to do something at a certain time" },
+        "plans-accept": { situation: "Making plans", word: "cancel", meaning: "Call off a planned event" },
+        "plans-meetup": { situation: "Making plans", word: "meetup", meaning: "Casual gathering with other people" },
+        "shopping-price": { situation: "Shopping", word: "price", meaning: "Amount of money something costs" },
+        "shopping-size": { situation: "Shopping", word: "size", meaning: "How large or small something is" },
+        "shopping-fitting": { situation: "Shopping", word: "fitting room", meaning: "Room for trying on clothes" },
+        "shopping-color": { situation: "Shopping", word: "cashier", meaning: "Person who takes payment in a store" },
+        "shopping-thanks": { situation: "Shopping", word: "discount", meaning: "Lower price than usual" },
+        "shopping-return": { situation: "Shopping", word: "return", meaning: "Item brought back to a store" },
+        "help-charge": { situation: "Everyday help", word: "charger", meaning: "Device that provides power to a phone or battery" },
+        "help-wifi": { situation: "Everyday help", word: "password", meaning: "Secret word used to access an account or network" },
+        "help-door": { situation: "Everyday help", word: "entrance", meaning: "Place where people enter a building" },
+        "help-wait": { situation: "Everyday help", word: "elevator", meaning: "Lift that carries people between floors" },
+        "help-find": { situation: "Everyday help", word: "restroom", meaning: "Public room with a toilet and sink" },
+        "help-exit": { situation: "Everyday help", word: "exit", meaning: "Door or way out of a place" },
+        "work-intro": { situation: "Work and study", word: "colleague", meaning: "Person you work with" },
+        "work-repeat": { situation: "Work and study", word: "deadline", meaning: "Latest time to finish a task" },
+        "work-question": { situation: "Work and study", word: "assignment", meaning: "Piece of work given to a student" },
+        "work-feedback": { situation: "Work and study", word: "feedback", meaning: "Comments that help improve someone's work" },
+        "work-thanks": { situation: "Work and study", word: "meeting", meaning: "Planned discussion between people" },
+        "work-project": { situation: "Work and study", word: "project", meaning: "Planned piece of work with a goal" },
+        "hotel-reservation": { situation: "At a hotel", word: "reservation", meaning: "Arrangement to keep a room for a guest" },
+        "hotel-checkin": { situation: "At a hotel", word: "check-in", meaning: "Process of arriving and registering at a hotel" },
+        "hotel-key": { situation: "At a hotel", word: "key card", meaning: "Card that opens a hotel room door" },
+        "hotel-luggage": { situation: "At a hotel", word: "luggage", meaning: "Bags and suitcases for a trip" },
+        "hotel-checkout": { situation: "At a hotel", word: "checkout", meaning: "Process of leaving a hotel and paying" },
+        "hotel-towel": { situation: "At a hotel", word: "towel", meaning: "Cloth used to dry yourself" },
+        "pharmacy-medicine": { situation: "At a pharmacy", word: "medicine", meaning: "Substance used to treat an illness" },
+        "pharmacy-prescription": { situation: "At a pharmacy", word: "prescription", meaning: "Doctor's written order for medicine" },
+        "pharmacy-pain": { situation: "At a pharmacy", word: "headache", meaning: "Pain in the head" },
+        "pharmacy-dose": { situation: "At a pharmacy", word: "dosage", meaning: "Amount of medicine to take" },
+        "pharmacy-allergy": { situation: "At a pharmacy", word: "allergy", meaning: "Body's reaction to a substance" },
+        "pharmacy-bandage": { situation: "At a pharmacy", word: "bandage", meaning: "Material used to cover and protect a wound" },
+        "a1-home": { situation: "At home", word: "kitchen", meaning: "Room where meals are prepared" , level: "A1" },
+        "a1-family": { situation: "Family and friends", word: "cousin", meaning: "Child of your aunt or uncle", level: "A1" },
+        "a1-weather": { situation: "Weather and seasons", word: "cloudy", meaning: "Covered with clouds", level: "A1" },
+        "a1-routine": { situation: "Daily routines", word: "usually", meaning: "On most days or in most situations", level: "A1" },
+        "a1-classroom": { situation: "In class", word: "notebook", meaning: "A book of blank pages for writing notes", level: "A1" },
+        "a1-town": { situation: "Around town", word: "library", meaning: "Place where people borrow books", level: "A1" },
+        "a1-clothes": { situation: "Clothes and colors", word: "comfortable", meaning: "Feeling relaxed and at ease", level: "A1" },
+        "a1-food": { situation: "Food and cooking", word: "hungry", meaning: "Wanting or needing food", level: "A1" },
+        "a2-health": { situation: "Health and wellbeing", word: "appointment", meaning: "A planned time to meet a professional", level: "A2" },
+        "a2-directions": { situation: "Travel and directions", word: "roundabout", meaning: "Circular road junction where traffic moves around a center", level: "A2" },
+        "a2-home": { situation: "Home and neighborhood", word: "apartment", meaning: "A set of rooms to live in within a larger building", level: "A2" },
+        "a2-shopping": { situation: "Shopping and services", word: "exchange", meaning: "A store's replacement of an item you return", level: "A2" },
+        "a2-cooking": { situation: "Food and cooking", word: "ingredient", meaning: "One of the foods used to make a dish", level: "A2" },
+        "a2-learning": { situation: "Learning English", word: "improve", meaning: "To become or make something better", level: "A2" },
+        "a2-community": { situation: "Community events", word: "volunteer", meaning: "A person who offers to help without being paid", level: "A2" },
+        "a2-free-time": { situation: "Free time", word: "membership", meaning: "Belonging to a club or organization", level: "A2" },
+        "b1-work": { situation: "Work and careers", word: "responsibility", meaning: "A duty or task that you are expected to handle", level: "B1" },
+        "b1-travel": { situation: "Travel problems", word: "accommodation", meaning: "A place to stay while traveling", level: "B1" },
+        "b1-environment": { situation: "Environment", word: "reusable", meaning: "Designed to be used more than once", level: "B1" },
+        "b1-media": { situation: "Media and technology", word: "subscription", meaning: "An arrangement to receive or use a service regularly", level: "B1" },
+        "b1-community": { situation: "Community and volunteering", word: "fundraiser", meaning: "An event held to collect money for a cause", level: "B1" },
+        "b1-learning": { situation: "Learning and goals", word: "achievement", meaning: "Something important that you succeed in doing", level: "B1" },
+        "b1-health": { situation: "Health and wellbeing", word: "symptom", meaning: "A change that may show someone is ill", level: "B1" },
+        "b1-culture": { situation: "Culture and entertainment", word: "performance", meaning: "A show presented for an audience", level: "B1" },
+        "b2-work": { situation: "Workplace communication", word: "negotiate", meaning: "To discuss something in order to reach an agreement", level: "B2" },
+        "b2-environment": { situation: "Environment and cities", word: "sustainability", meaning: "Using resources in a way that can continue long term", level: "B2" },
+        "b2-news": { situation: "News and current events", word: "perspective", meaning: "A particular way of understanding an issue", level: "B2" },
+        "b2-culture": { situation: "Culture and society", word: "heritage", meaning: "Traditions and history passed through generations", level: "B2" },
+        "b2-technology": { situation: "Technology and privacy", word: "encryption", meaning: "A way to protect information by turning it into coded form", level: "B2" },
+        "b2-learning": { situation: "Education and research", word: "methodology", meaning: "A system of methods used in a study or activity", level: "B2" },
+        "b2-health": { situation: "Health and public services", word: "preventative", meaning: "Intended to stop a problem before it happens", level: "B2" },
+        "b2-community": { situation: "Community and public life", word: "infrastructure", meaning: "Basic systems and services a community needs", level: "B2" }
+      };
+
+      const sentenceLessons = {
+        coffee: { situation: "At a coffee shop", sentence: "Could I get a latte, please?" },
+        "coffee-decaf": { situation: "At a coffee shop", sentence: "Do you have decaf coffee?" },
+        "coffee-recommendation": { situation: "At a coffee shop", sentence: "What drink do you recommend?" },
+        directions: { situation: "Getting around", sentence: "How do I get to the nearest intersection?" },
+        "travel-bus": { situation: "Getting around", sentence: "Where is the nearest bus stop?" },
+        "travel-train": { situation: "Getting around", sentence: "Which platform does the train leave from?" },
+        introduction: { situation: "Meeting people", sentence: "Hi, I'm Alex. It's nice to meet you." },
+        "people-name": { situation: "Meeting people", sentence: "Could you tell me your name again?" },
+        "people-from": { situation: "Meeting people", sentence: "What is your hometown like?" },
+        restaurant: { situation: "Eating out", sentence: "Could we see the menu, please?" },
+        "food-menu": { situation: "Eating out", sentence: "Could we have another minute to choose?" },
+        "food-vegetarian": { situation: "Eating out", sentence: "Do you have any vegetarian dishes?" },
+        weekend: { situation: "Making plans", sentence: "Are you free this weekend?" },
+        "plans-movie": { situation: "Making plans", sentence: "Would you like to see a movie?" },
+        "plans-time": { situation: "Making plans", sentence: "What time works for your schedule?" },
+        "shopping-price": { situation: "Shopping", sentence: "How much does this cost?" },
+        "shopping-size": { situation: "Shopping", sentence: "Do you have this in another size?" },
+        "shopping-fitting": { situation: "Shopping", sentence: "Where is the fitting room?" },
+        "help-charge": { situation: "Everyday help", sentence: "Where can I charge my phone?" },
+        "help-wifi": { situation: "Everyday help", sentence: "Could I have the Wi-Fi password?" },
+        "help-find": { situation: "Everyday help", sentence: "Excuse me, where is the restroom?" },
+        "work-intro": { situation: "Work and study", sentence: "I work with a great team." },
+        "work-repeat": { situation: "Work and study", sentence: "When is the deadline?" },
+        "work-question": { situation: "Work and study", sentence: "I have a question about this assignment." },
+        "hotel-reservation": { situation: "At a hotel", sentence: "I have a reservation for tonight." },
+        "hotel-checkin": { situation: "At a hotel", sentence: "What time is check-in?" },
+        "hotel-key": { situation: "At a hotel", sentence: "My key card isn't working." },
+        "pharmacy-medicine": { situation: "At a pharmacy", sentence: "Where can I find cold medicine?" },
+        "pharmacy-prescription": { situation: "At a pharmacy", sentence: "I need to pick up a prescription." },
+        "pharmacy-allergy": { situation: "At a pharmacy", sentence: "I have a question about this allergy medicine." },
+        "a1-home": { situation: "At home", sentence: "The kitchen is next to the living room.", level: "A1" },
+        "a1-family": { situation: "Family and friends", sentence: "My cousin lives near our house.", level: "A1" },
+        "a1-weather": { situation: "Weather and seasons", sentence: "It's cloudy, but it isn't cold.", level: "A1" },
+        "a1-routine": { situation: "Daily routines", sentence: "I usually walk to class in the morning.", level: "A1" },
+        "a1-classroom": { situation: "In class", sentence: "Could I borrow a notebook, please?", level: "A1" },
+        "a1-town": { situation: "Around town", sentence: "The library is across from the park.", level: "A1" },
+        "a1-clothes": { situation: "Clothes and colors", sentence: "These shoes are comfortable.", level: "A1" },
+        "a1-food": { situation: "Food and cooking", sentence: "I'm hungry. Is dinner ready?", level: "A1" },
+        "a2-health": { situation: "Health and wellbeing", sentence: "I'd like to make an appointment for Friday.", level: "A2" },
+        "a2-directions": { situation: "Travel and directions", sentence: "Take the second exit at the roundabout.", level: "A2" },
+        "a2-home": { situation: "Home and neighborhood", sentence: "We moved into a new apartment last month.", level: "A2" },
+        "a2-shopping": { situation: "Shopping and services", sentence: "Could I exchange this for a smaller size?", level: "A2" },
+        "a2-cooking": { situation: "Food and cooking", sentence: "What ingredients do we need for the soup?", level: "A2" },
+        "a2-learning": { situation: "Learning English", sentence: "I practice every day to improve my English.", level: "A2" },
+        "a2-community": { situation: "Community events", sentence: "Would you like to volunteer at the fair?", level: "A2" },
+        "a2-free-time": { situation: "Free time", sentence: "How much does a yearly membership cost?", level: "A2" },
+        "b1-work": { situation: "Work and careers", sentence: "One of my responsibilities is training new staff.", level: "B1" },
+        "b1-travel": { situation: "Travel problems", sentence: "Our accommodation was canceled at the last minute.", level: "B1" },
+        "b1-environment": { situation: "Environment", sentence: "I bring a reusable bottle to reduce plastic waste.", level: "B1" },
+        "b1-media": { situation: "Media and technology", sentence: "I canceled the subscription because I rarely used it.", level: "B1" },
+        "b1-community": { situation: "Community and volunteering", sentence: "The fundraiser supports families in our neighborhood.", level: "B1" },
+        "b1-learning": { situation: "Learning and goals", sentence: "Finishing the course was a real achievement for me.", level: "B1" },
+        "b1-health": { situation: "Health and wellbeing", sentence: "Tell the nurse when you first noticed the symptoms.", level: "B1" },
+        "b1-culture": { situation: "Culture and entertainment", sentence: "The performance starts at seven, so let's arrive early.", level: "B1" },
+        "b2-work": { situation: "Workplace communication", sentence: "We should negotiate the timeline before the project begins.", level: "B2" },
+        "b2-environment": { situation: "Environment and cities", sentence: "The city is investing in more sustainable public transport.", level: "B2" },
+        "b2-news": { situation: "News and current events", sentence: "The article offers a different perspective on the issue.", level: "B2" },
+        "b2-culture": { situation: "Culture and society", sentence: "Local festivals help preserve the community's cultural heritage.", level: "B2" },
+        "b2-technology": { situation: "Technology and privacy", sentence: "Encryption helps protect personal information online.", level: "B2" },
+        "b2-learning": { situation: "Education and research", sentence: "The researchers explained their methodology in detail.", level: "B2" },
+        "b2-health": { situation: "Health and public services", sentence: "Preventative care can reduce pressure on local health services.", level: "B2" },
+        "b2-community": { situation: "Community and public life", sentence: "Reliable infrastructure is essential for growing communities.", level: "B2" }
+      };
+
+      const smallTalkLessons = {
+        introductions: { situation: "Meeting people", opening: "Hi, I'm Sam. How are you enjoying the event?", reply: "I'm doing well, thanks. It's nice to meet you." },
+        "new-neighbor": { situation: "Meeting people", opening: "Hi, I'm Taylor from next door. Have you lived here long?", reply: "I moved here recently, and I'm enjoying the neighborhood." },
+        weather: { situation: "Everyday conversation", opening: "It's such a nice day out, isn't it?", reply: "It really is. The sunshine feels wonderful." },
+        "weekend-plans": { situation: "Making plans", opening: "Do you have anything fun planned for the weekend?", reply: "I'm thinking of checking out a new place in town." },
+        hobbies: { situation: "Getting to know someone", opening: "What do you like to do in your free time?", reply: "I enjoy listening to music and going for walks." },
+        hometown: { situation: "Getting to know someone", opening: "Where did you grow up?", reply: "I grew up in a small town. Have you been there?" },
+        food: { situation: "Everyday conversation", opening: "Have you tried the food here? It smells delicious.", reply: "Not yet, but it looks great. What do you recommend?" },
+        movies: { situation: "Everyday conversation", opening: "Have you seen any good movies lately?", reply: "I saw a great comedy recently. What kind of movies do you like?" },
+        pets: { situation: "Getting to know someone", opening: "I love your dog! What's their name?", reply: "Her name is Daisy. She's very friendly." },
+        work: { situation: "At work", opening: "How is your week going so far?", reply: "Pretty well, thanks. I've been working on an interesting project." },
+        event: { situation: "At an event", opening: "How do you know the host?", reply: "We work together. How about you?" },
+        travel: { situation: "While traveling", opening: "Is this your first time visiting this city?", reply: "Yes, it is. I'm excited to explore the area.", level: "A2" },
+        "b1-community": { situation: "Community and volunteering", opening: "How did you get involved with this community project?", reply: "A friend invited me. I've been helping out once a month.", level: "B1" },
+        "b1-work": { situation: "Work and careers", opening: "What has been the most interesting part of your new role?", reply: "I've enjoyed working with different teams and learning new skills.", level: "B1" },
+        "b1-culture": { situation: "Culture and entertainment", opening: "Have you seen any good performances recently?", reply: "I saw a local theater production last week. The story was memorable.", level: "B1" },
+        "b1-travel": { situation: "Travel problems", opening: "How was your trip? Did everything go as planned?", reply: "Mostly, although our first train was delayed by an hour.", level: "B1" },
+        "b2-news": { situation: "News and current events", opening: "What do you think about the changes to public transportation?", reply: "I can see the benefits, though I wonder how they'll affect smaller neighborhoods.", level: "B2" },
+        "b2-environment": { situation: "Environment and cities", opening: "What changes would make this city more sustainable?", reply: "Better public transit would help, especially if it connected the outer districts.", level: "B2" },
+        "b2-work": { situation: "Workplace communication", opening: "How should we approach the timeline for this project?", reply: "We could prioritize the essential features first and review the schedule next week.", level: "B2" },
+        "b2-culture": { situation: "Culture and society", opening: "How do you think local traditions change when a city grows?", reply: "Some traditions adapt, while others become more important for keeping a sense of community.", level: "B2" }
+      };
+
+      const situationTips = {
+        "At a coffee shop": "Link short words together, as in “could I” and “get a.” Give the drink and your key request the clearest stress.",
+        "Getting around": "Stress the important place or direction. Keep small words such as “to” and “the” light, and connect them smoothly.",
+        "Meeting people": "Use a friendly, relaxed pace. Let your voice rise a little in a genuine question and settle at the end of your reply.",
+        "Eating out": "Keep polite phrases easy and connected. Emphasize the food or request rather than giving every word equal weight.",
+        "Making plans": "Say the main idea clearly, then let helper words flow together. Contractions such as “I'm” and “you're” sound natural in casual conversation.",
+        "Shopping": "Keep the question relaxed and direct. Connect short phrases such as “do you” rather than stopping between every word.",
+        "Everyday help": "Start clearly so people can follow, then say the request in one smooth thought. Stress the specific thing you need.",
+        "Work and study": "Speak in short thought groups. Keep the key information clear and the smaller connecting words relaxed.",
+        "At a hotel": "Keep each request calm and clear. Link phrases together naturally instead of pronouncing every word with equal emphasis.",
+        "At a pharmacy": "Say the important health word clearly and speak at a comfortable pace. Clear communication matters more than sounding like someone else."
+      };
+
+      const smallTalkTips = {
+        introductions: "Smile as you speak, keep your greeting relaxed, and let your voice fall gently at the end of your reply.",
+        "new-neighbor": "Keep the greeting warm and easygoing. Pause briefly between your introduction and your question.",
+        weather: "Give a little lift to a friendly tag question such as “isn't it?” Then respond as one relaxed thought.",
+        "weekend-plans": "Let “do you” flow together, stress “fun” and “weekend,” and leave a little space for the other person to answer.",
+        hobbies: "Keep “what do you” light and connected, and give the activity words in your reply the strongest stress.",
+        hometown: "Use a curious, friendly question. Connect “did you” naturally and let your voice rise slightly at the end.",
+        food: "Sound interested, not rushed. Stress the descriptive word and let your follow-up question sound genuinely curious.",
+        movies: "Let “have you” flow together. Stress the movie description and vary your tone as you ask a follow-up question.",
+        pets: "Use a warm, upbeat tone. Keep “what's their” connected, like natural conversation.",
+        work: "Keep workplace small talk friendly but unhurried. Stress the interesting detail in your reply.",
+        event: "Use a light, curious tone for the opener. Make the follow-up “how about you?” sound welcoming.",
+        travel: "Stress the place and experience words. Link short phrases together, and sound open and curious."
+      };
+
+      const beginnerWordIds = [
+        "coffee", "coffee-decaf", "coffee-here", "directions", "travel-bus",
+        "introduction", "people-from", "restaurant", "weekend", "shopping-price",
+        "shopping-size", "help-find", "work-intro", "hotel-checkin", "pharmacy-medicine"
+      ];
+      const beginnerSentenceIds = [
+        "coffee", "coffee-decaf", "travel-bus", "introduction", "restaurant",
+        "weekend", "shopping-price", "help-find", "work-intro", "hotel-checkin",
+        "pharmacy-medicine"
+      ];
+      const beginnerConversationIds = ["introductions", "weather", "weekend-plans", "hobbies"];
+      const intermediateWordIds = [
+        "people-friend", "food-menu", "food-vegetarian", "food-water", "plans-movie",
+        "plans-time", "work-intro", "work-repeat", "work-question", "work-feedback",
+        "hotel-reservation", "pharmacy-prescription", "pharmacy-dose"
+      ];
+      const intermediateSentenceIds = [
+        "food-menu", "food-vegetarian", "plans-movie", "plans-time", "work-repeat",
+        "work-question", "hotel-reservation", "pharmacy-prescription", "pharmacy-allergy"
+      ];
+      const intermediateConversationIds = ["work", "event", "travel", "hometown"];
+      const levelNames = {
+        A1: "A1 · Beginner",
+        A2: "A2 · Elementary",
+        B1: "B1 · Intermediate",
+        B2: "B2 · Upper intermediate"
+      };
+
+      for (const [id, lesson] of Object.entries(lessons)) {
+        if (!lesson.level) lesson.level = beginnerWordIds.includes(id) ? "A1" : "A2";
+        if (intermediateWordIds.includes(id)) lesson.level = "B1";
+      }
+      for (const [id, lesson] of Object.entries(sentenceLessons)) {
+        if (!lesson.level) lesson.level = beginnerSentenceIds.includes(id) ? "A1" : "A2";
+        if (intermediateSentenceIds.includes(id)) lesson.level = "B1";
+      }
+      for (const [id, lesson] of Object.entries(smallTalkLessons)) {
+        if (!lesson.level) lesson.level = beginnerConversationIds.includes(id) ? "A1" : "A2";
+        if (intermediateConversationIds.includes(id)) lesson.level = "B1";
+      }
+
+      const learningPath = {
+        A1: [
+          { title: "At the coffee shop", focus: "Order a drink with a short, polite request.", mode: "sentence", lessonId: "coffee" },
+          { title: "Meet someone new", focus: "Introduce yourself and use the verb “to be.”", mode: "sentence", lessonId: "introduction" },
+          { title: "Weekend chat", focus: "Talk about simple plans and everyday activities.", mode: "small-talk", lessonId: "weekend-plans" }
+        ],
+        A2: [
+          { title: "Make a health appointment", focus: "Make a polite request and name a specific day.", mode: "sentence", lessonId: "a2-health" },
+          { title: "Cooking together", focus: "Ask what ingredients a recipe needs.", mode: "sentence", lessonId: "a2-cooking" },
+          { title: "Join the community", focus: "Invite someone to take part in a local activity.", mode: "sentence", lessonId: "a2-community" }
+        ],
+        B1: [
+          { title: "Explain your role at work", focus: "Describe responsibilities in a connected sentence.", mode: "sentence", lessonId: "b1-work" },
+          { title: "Travel changes", focus: "Explain an unexpected problem and when it happened.", mode: "sentence", lessonId: "b1-travel" },
+          { title: "Talk about your hometown", focus: "Share background details and ask a follow-up question.", mode: "small-talk", lessonId: "hometown" }
+        ],
+        B2: [
+          { title: "Negotiate a plan", focus: "Discuss a timeline and suggest a practical next step.", mode: "sentence", lessonId: "b2-work" },
+          { title: "Discuss the news", focus: "Share a perspective and support your ideas.", mode: "sentence", lessonId: "b2-news" },
+          { title: "Culture and heritage", focus: "Explain how traditions shape a community.", mode: "sentence", lessonId: "b2-culture" }
+        ]
+      };
+
+      const pathLevelDescriptions = {
+        A1: "Build everyday basics with familiar words, short questions, and simple sentences.",
+        A2: "Handle familiar tasks, make polite requests, and describe simple needs and plans.",
+        B1: "Explain experiences, connect ideas, and add reasons or relevant details.",
+        B2: "Express nuanced views, discuss broader topics, and choose precise language."
+      };
+
+      const grammarQuestions = {
+        A1: [
+          { question: "She ___ coffee every morning.", choices: ["drink", "drinks", "drinking"], answer: "drinks", explanation: "Use “drinks” with he, she, or it in the simple present." },
+          { question: "There ___ a book on the table.", choices: ["is", "are", "be"], answer: "is", explanation: "Use “there is” with one thing: a book." }
+        ],
+        A2: [
+          { question: "We ___ to the museum yesterday.", choices: ["go", "went", "have go"], answer: "went", explanation: "“Yesterday” signals a finished past time, so use the past form “went.”" },
+          { question: "You ___ wear a helmet here; it's required.", choices: ["might", "must", "would"], answer: "must", explanation: "Use “must” to express a rule or strong obligation." }
+        ],
+        B1: [
+          { question: "If I ___ more time, I'd join the class.", choices: ["have", "had", "will have"], answer: "had", explanation: "In this second conditional, use a past form after “if” for an imagined situation." },
+          { question: "I've worked here ___ 2022.", choices: ["since", "for", "during"], answer: "since", explanation: "Use “since” with the starting point; use “for” with a length of time." }
+        ],
+        B2: [
+          { question: "Despite ___ tired, Maya finished the report.", choices: ["being", "was", "be"], answer: "being", explanation: "“Despite” is followed by a noun or an -ing form, so use “being.”" },
+          { question: "The proposal, ___ was approved yesterday, starts in June.", choices: ["which", "what", "who"], answer: "which", explanation: "Use “which” for a thing in a non-defining relative clause." }
+        ]
+      };
+
+      const learningProgressStorageKey = "say-it-slow-learning-progress-v1";
+      let learningProgress = { completedLessons: [], completedGrammar: [], xp: 0, streak: 0, lastPracticeDate: "" };
+      let grammarQuestionIndex = 0;
+      let grammarAnswered = false;
+
+      const situationFocus = {
+        "At a coffee shop": { label: "Link short words", example: "“Could I”", tip: "Listen for the words flowing together; keep the drink name clear." },
+        "Getting around": { label: "Link short words", example: "“to the”", tip: "Keep the place name clear and let small connecting words flow." },
+        "Meeting people": { label: "Question intonation", example: "“How are you?”", tip: "Use a friendly lift for a genuine question, then let your reply settle." },
+        "Eating out": { label: "Meaningful stress", example: "“menu, please”", tip: "Make the main request easy to hear; avoid giving every word equal stress." },
+        "Making plans": { label: "Question intonation", example: "“Are you free?”", tip: "Keep the question conversational and make the key plan or time clear." },
+        "Shopping": { label: "Link short words", example: "“do you”", tip: "Let the short words connect, and make the item or size easy to hear." },
+        "Everyday help": { label: "Key information", example: "“charge my phone”", tip: "Say the thing you need clearly, in one comfortable thought." },
+        "Work and study": { label: "Thought groups", example: "Pause between ideas", tip: "Group related words together; a small pause can make a longer sentence clearer." },
+        "At a hotel": { label: "Key information", example: "“reservation”", tip: "Make the important detail clear while keeping the request relaxed." },
+        "At a pharmacy": { label: "Clear key words", example: "“medicine”", tip: "Say the important health detail at a comfortable pace. Clear communication comes first." },
+        "Everyday conversation": { label: "Friendly intonation", example: "Let your voice move naturally", tip: "Use a warm, curious tone; you do not need to make every sentence sound the same." },
+        "Getting to know someone": { label: "Question intonation", example: "Sound curious, not rushed", tip: "Give the other person room to answer, then respond in a relaxed thought." },
+        "At work": { label: "Thought groups", example: "One idea at a time", tip: "Keep the pace comfortable and make the main detail clear." },
+        "At an event": { label: "Friendly intonation", example: "“How about you?”", tip: "Let your follow-up sound welcoming and leave space for the other person." },
+        "While traveling": { label: "Key information", example: "Place and experience words", tip: "Make the place or experience clear and connect short phrases smoothly." }
+      };
+
+      const vocabularySelect = document.querySelector("#vocabulary-select");
+      const sentenceSelect = document.querySelector("#sentence-select");
+      const smallTalkSelect = document.querySelector("#small-talk-select");
+      const levelSelect = document.querySelector("#level-select");
+      const wordSelectLabel = document.querySelector("#word-select-label");
+      const sentenceSelectLabel = document.querySelector("#sentence-select-label");
+      const smallTalkSelectLabel = document.querySelector("#small-talk-select-label");
+      const wordModeButton = document.querySelector("#word-mode-button");
+      const sentenceModeButton = document.querySelector("#sentence-mode-button");
+      const smallTalkModeButton = document.querySelector("#small-talk-mode-button");
+      const practiceInstruction = document.querySelector("#practice-instruction");
+      const speedSelect = document.querySelector("#speed-select");
+      const voiceSelect = document.querySelector("#voice-select");
+      const voiceNote = document.querySelector("#voice-note");
+      const refreshVoicesButton = document.querySelector("#refresh-voices-button");
+      const wordElement = document.querySelector("#target-word");
+      const situationChip = document.querySelector("#situation-chip");
+      const lessonTypeChip = document.querySelector("#lesson-type-chip");
+      const meaningElement = document.querySelector("#word-meaning");
+      const conversationPrompt = document.querySelector("#conversation-prompt");
+      const conversationText = document.querySelector("#conversation-text");
+      const responseLabel = document.querySelector("#response-label");
+      const speechTip = document.querySelector("#speech-tip");
+      const speechFocusLabel = document.querySelector("#speech-focus-label");
+      const speechFocusExample = document.querySelector("#speech-focus-example");
+      const speechSourceNote = document.querySelector("#speech-source-note");
+      const pathLevelButtons = document.querySelectorAll("[data-path-level]");
+      const pathLevelLabel = document.querySelector("#path-level-label");
+      const pathLevelDescription = document.querySelector("#path-level-description");
+      const pathProgressLabel = document.querySelector("#path-progress-label");
+      const pathProgressBar = document.querySelector("#path-progress-bar");
+      const pathProgressFill = document.querySelector("#path-progress-fill");
+      const pathUnitsElement = document.querySelector("#path-units");
+      const xpCount = document.querySelector("#xp-count");
+      const streakCount = document.querySelector("#streak-count");
+      const completedCount = document.querySelector("#completed-count");
+      const grammarLevelTag = document.querySelector("#grammar-level-tag");
+      const grammarQuestionElement = document.querySelector("#grammar-question");
+      const grammarChoicesElement = document.querySelector("#grammar-choices");
+      const grammarFeedback = document.querySelector("#grammar-feedback");
+      const grammarNextButton = document.querySelector("#grammar-next-button");
+      const completeLessonButton = document.querySelector("#complete-lesson-button");
+      const wordTools = document.querySelector("#word-tools");
+      const wordFilterSelect = document.querySelector("#word-filter-select");
+      const saveWordButton = document.querySelector("#save-word-button");
+      const savedWordCount = document.querySelector("#saved-word-count");
+      const listenButton = document.querySelector("#listen-button");
+      const recordButton = document.querySelector("#record-button");
+      const stopButton = document.querySelector("#stop-button");
+      const status = document.querySelector("#status");
+      const wordCount = document.querySelector("#lesson-count");
+      const lessonLevelChip = document.querySelector("#lesson-level-chip");
+      const recordingPlayback = document.querySelector("#recording-playback");
+      let recorder;
+      let recordingStream;
+      let recordingChunks = [];
+      let recordingUrl;
+      let practiceMode = "word";
+      let practiceVoices = [];
+      let speechRunId = 0;
+      let speechPauseTimeout;
+      const savedWordsStorageKey = "say-it-slow-saved-words";
+      let savedWords = new Set();
+      let savedWordsWarning = "";
+      let selectedPathLevel = "A1";
+      let learningProgressWarning = "";
+
+      function currentLesson() {
+        const select = practiceMode === "word" ? vocabularySelect : practiceMode === "sentence" ? sentenceSelect : smallTalkSelect;
+        const lesson = practiceMode === "word"
+          ? lessons[select.value]
+          : practiceMode === "sentence"
+            ? sentenceLessons[select.value]
+            : smallTalkLessons[select.value];
+        return {
+          ...lesson,
+          text: practiceMode === "word" ? lesson.word : practiceMode === "sentence" ? lesson.sentence : lesson.reply
+        };
+      }
+
+      function populateCatalogSelect(select, catalog, kind) {
+        const selectedValue = select.value;
+        const selectedLevel = levelSelect.value;
+        const savedOnly = kind === "word" && wordFilterSelect.value === "saved";
+        const entries = Object.entries(catalog).filter(([id, lesson]) =>
+          (selectedLevel === "all" || lesson.level === selectedLevel)
+          && (!savedOnly || savedWords.has(id))
+        );
+        const groups = new Map();
+        for (const [id, lesson] of entries) {
+          const groupKey = `${lesson.situation}||${lesson.level}`;
+          if (!groups.has(groupKey)) {
+            const group = document.createElement("optgroup");
+            group.label = `${lesson.situation} · ${lesson.level}`;
+            groups.set(groupKey, group);
+          }
+          const label = kind === "word"
+            ? lesson.word
+            : kind === "sentence"
+              ? lesson.sentence
+              : lesson.opening.length > 58 ? `${lesson.opening.slice(0, 55)}…` : lesson.opening;
+          groups.get(groupKey).append(new Option(label || id, id));
+        }
+        select.replaceChildren(...groups.values());
+        if (entries.some(([id]) => id === selectedValue)) {
+          select.value = selectedValue;
+        } else if (entries.length) {
+          select.value = entries[0][0];
+        }
+      }
+
+      function populateLessonOptions() {
+        populateCatalogSelect(vocabularySelect, lessons, "word");
+        populateCatalogSelect(sentenceSelect, sentenceLessons, "sentence");
+        populateCatalogSelect(smallTalkSelect, smallTalkLessons, "small-talk");
+      }
+
+      function refreshSavedWordCount() {
+        const count = savedWords.size;
+        savedWordCount.textContent = `${count} ${count === 1 ? "word" : "words"} saved`;
+        const isSaved = savedWords.has(vocabularySelect.value);
+        saveWordButton.setAttribute("aria-pressed", String(isSaved));
+        saveWordButton.textContent = isSaved ? "★ Saved · remove" : "☆ Save this word";
+      }
+
+      function populateVocabularyOptions() {
+        populateCatalogSelect(vocabularySelect, lessons, "word");
+        if (wordFilterSelect.value === "saved" && vocabularySelect.options.length === 0) {
+          wordFilterSelect.value = "all";
+          populateCatalogSelect(vocabularySelect, lessons, "word");
+        }
+      }
+
+      function setStatus(message, kind = "") {
+        status.textContent = message;
+        status.dataset.kind = kind;
+      }
+
+      function currentLessonKey() {
+        const select = practiceMode === "word" ? vocabularySelect : practiceMode === "sentence" ? sentenceSelect : smallTalkSelect;
+        return `${practiceMode}:${select.value}`;
+      }
+
+      function localDateKey(date = new Date()) {
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+      }
+
+      function daysBetweenDateKeys(firstDateKey, secondDateKey) {
+        const [firstYear, firstMonth, firstDay] = firstDateKey.split("-").map(Number);
+        const [secondYear, secondMonth, secondDay] = secondDateKey.split("-").map(Number);
+        const firstUtcDay = Date.UTC(firstYear, firstMonth - 1, firstDay);
+        const secondUtcDay = Date.UTC(secondYear, secondMonth - 1, secondDay);
+        return (secondUtcDay - firstUtcDay) / 86400000;
+      }
+
+      function updatePracticeStreak() {
+        const today = localDateKey();
+        if (learningProgress.lastPracticeDate === today) return;
+        const daysSincePractice = learningProgress.lastPracticeDate
+          ? daysBetweenDateKeys(learningProgress.lastPracticeDate, today)
+          : 0;
+        learningProgress.streak = daysSincePractice === 1 ? learningProgress.streak + 1 : 1;
+        learningProgress.lastPracticeDate = today;
+      }
+
+      function saveLearningProgress(previousProgress) {
+        try {
+          window.localStorage.setItem(learningProgressStorageKey, JSON.stringify(learningProgress));
+        } catch (error) {
+          learningProgress = previousProgress;
+          updateLearningPath();
+          updateLesson();
+          setStatus(`Your learning progress could not be saved: ${error.message}`, "error");
+          return false;
+        }
+        updateLearningPath();
+        return true;
+      }
+
+      function updateLearningPath() {
+        const units = learningPath[selectedPathLevel];
+        const completeCount = units.filter((unit) => learningProgress.completedLessons.includes(`${unit.mode}:${unit.lessonId}`)).length;
+        const daysSincePractice = learningProgress.lastPracticeDate
+          ? daysBetweenDateKeys(learningProgress.lastPracticeDate, localDateKey())
+          : Infinity;
+        const effectiveStreak = daysSincePractice === 0 || daysSincePractice === 1
+          ? learningProgress.streak
+          : 0;
+        const currentLessonIsComplete = learningProgress.completedLessons.includes(currentLessonKey());
+        completeLessonButton.disabled = currentLessonIsComplete;
+        completeLessonButton.textContent = currentLessonIsComplete ? "Lesson complete ✓" : "Mark lesson complete · +10 XP";
+        pathLevelButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.pathLevel === selectedPathLevel)));
+        pathLevelLabel.textContent = levelNames[selectedPathLevel];
+        pathLevelDescription.textContent = pathLevelDescriptions[selectedPathLevel];
+        pathProgressLabel.textContent = `${completeCount} of ${units.length} units`;
+        pathProgressBar.setAttribute("aria-valuemax", String(units.length));
+        pathProgressBar.setAttribute("aria-valuenow", String(completeCount));
+        pathProgressFill.style.width = `${(completeCount / units.length) * 100}%`;
+        xpCount.textContent = String(learningProgress.xp);
+        streakCount.textContent = String(effectiveStreak);
+        completedCount.textContent = String(learningProgress.completedLessons.length);
+        pathUnitsElement.replaceChildren(...units.map((unit, index) => {
+          const isComplete = learningProgress.completedLessons.includes(`${unit.mode}:${unit.lessonId}`);
+          const card = document.createElement("div");
+          card.className = `unit-card${isComplete ? " is-complete" : ""}`;
+          const copy = document.createElement("div");
+          copy.className = "unit-copy";
+          const title = document.createElement("strong");
+          title.textContent = `${isComplete ? "✓ " : `${String(index + 1).padStart(2, "0")} · `}${unit.title}`;
+          const focus = document.createElement("span");
+          focus.textContent = unit.focus;
+          const start = document.createElement("button");
+          start.className = "unit-start";
+          start.type = "button";
+          start.textContent = isComplete ? "Review" : "Start";
+          start.setAttribute("aria-label", `${isComplete ? "Review" : "Start"} lesson: ${unit.title}`);
+          start.addEventListener("click", () => startPathLesson(selectedPathLevel, unit));
+          copy.append(title, focus);
+          card.append(copy, start);
+          return card;
+        }));
+      }
+
+      function startPathLesson(level, unit) {
+        levelSelect.value = level;
+        levelSelect.dispatchEvent(new Event("change"));
+        if (unit.mode === "word" && wordFilterSelect.value === "saved") {
+          wordFilterSelect.value = "all";
+          populateVocabularyOptions();
+        }
+        setPracticeMode(unit.mode);
+        const select = unit.mode === "word" ? vocabularySelect : unit.mode === "sentence" ? sentenceSelect : smallTalkSelect;
+        select.value = unit.lessonId;
+        select.dispatchEvent(new Event("change"));
+        document.querySelector(".practice-card").scrollIntoView({ behavior: "smooth", block: "start" });
+        listenButton.focus({ preventScroll: true });
+      }
+
+      function markCurrentLessonComplete() {
+        const lessonKey = currentLessonKey();
+        if (learningProgress.completedLessons.includes(lessonKey)) {
+          setStatus("This lesson is already in your progress. Choose another lesson to keep going.");
+          return;
+        }
+        const previousProgress = {
+          ...learningProgress,
+          completedLessons: [...learningProgress.completedLessons],
+          completedGrammar: [...learningProgress.completedGrammar]
+        };
+        learningProgress.completedLessons.push(lessonKey);
+        learningProgress.xp += 10;
+        updatePracticeStreak();
+        if (saveLearningProgress(previousProgress)) {
+          setStatus("Lesson complete! You earned 10 XP. Nice work.", "success");
+        }
+      }
+
+      function updateGrammarChallenge() {
+        const questions = grammarQuestions[selectedPathLevel];
+        const question = questions[grammarQuestionIndex % questions.length];
+        grammarLevelTag.textContent = levelNames[selectedPathLevel];
+        grammarQuestionElement.textContent = question.question;
+        grammarFeedback.textContent = "";
+        grammarFeedback.dataset.kind = "";
+        grammarAnswered = false;
+        grammarChoicesElement.replaceChildren(...question.choices.map((choice) => {
+          const button = document.createElement("button");
+          button.className = "grammar-choice";
+          button.type = "button";
+          button.textContent = choice;
+          button.addEventListener("click", () => answerGrammarQuestion(button, choice, question));
+          return button;
+        }));
+      }
+
+      function answerGrammarQuestion(selectedButton, choice, question) {
+        if (grammarAnswered) return;
+        grammarAnswered = true;
+        const isCorrect = choice === question.answer;
+        for (const button of grammarChoicesElement.querySelectorAll("button")) {
+          button.disabled = true;
+          if (button.textContent === question.answer) button.classList.add("is-correct");
+        }
+        if (!isCorrect) selectedButton.classList.add("is-incorrect");
+        grammarFeedback.textContent = `${isCorrect ? "Correct! " : `Not quite. The answer is “${question.answer}.” `}${question.explanation}`;
+        grammarFeedback.dataset.kind = isCorrect ? "success" : "";
+        if (!isCorrect) return;
+
+        const questionKey = `${selectedPathLevel}:${grammarQuestionIndex % grammarQuestions[selectedPathLevel].length}`;
+        if (learningProgress.completedGrammar.includes(questionKey)) {
+          grammarFeedback.textContent = `Correct! This question is already in your progress. ${question.explanation}`;
+          return;
+        }
+        const previousProgress = {
+          ...learningProgress,
+          completedLessons: [...learningProgress.completedLessons],
+          completedGrammar: [...learningProgress.completedGrammar]
+        };
+        learningProgress.completedGrammar.push(questionKey);
+        learningProgress.xp += 5;
+        updatePracticeStreak();
+        if (saveLearningProgress(previousProgress)) {
+          grammarFeedback.textContent = `Correct! +5 XP. ${question.explanation}`;
+        }
+      }
+
+      pathLevelButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          selectedPathLevel = button.dataset.pathLevel;
+          levelSelect.value = selectedPathLevel;
+          levelSelect.dispatchEvent(new Event("change"));
+          grammarQuestionIndex = 0;
+          updateLearningPath();
+          updateGrammarChallenge();
+        });
+      });
+
+      grammarNextButton.addEventListener("click", () => {
+        grammarQuestionIndex = (grammarQuestionIndex + 1) % grammarQuestions[selectedPathLevel].length;
+        updateGrammarChallenge();
+      });
+      completeLessonButton.addEventListener("click", markCurrentLessonComplete);
+
+      function refreshPracticeVoices() {
+        if (!("speechSynthesis" in window)) {
+          voiceNote.textContent = "Speech playback is not available in this browser.";
+          return;
+        }
+
+        const selectedVoiceURI = voiceSelect.value;
+        const voiceQuality = (voice) => {
+          let score = voice.localService === false ? 1 : 0;
+          if (/^en-us(?:-|$)/i.test(voice.lang)) score += 8;
+          else if (/^en(?:-|$)/i.test(voice.lang)) score += 4;
+          if (/\b(natural|neural|enhanced|premium|online)\b/i.test(voice.name)) score += 4;
+          if (/\b(david|jenny|aria|guy|sara|michelle)\b/i.test(voice.name)) score += 1;
+          return score;
+        };
+        practiceVoices = window.speechSynthesis.getVoices()
+          .filter((voice) => /^en(?:-|$)/i.test(voice.lang))
+          .sort((first, second) => voiceQuality(second) - voiceQuality(first));
+        voiceSelect.replaceChildren(new Option("Automatic · U.S. English first", ""));
+
+        for (const voice of practiceVoices) {
+          const regionNote = /^en-us(?:-|$)/i.test(voice.lang) ? "" : " · non-U.S. English";
+          const option = new Option(`${voice.name} (${voice.lang})${regionNote}`, voice.voiceURI);
+          voiceSelect.add(option);
+        }
+
+        if (practiceVoices.some((voice) => voice.voiceURI === selectedVoiceURI)) {
+          voiceSelect.value = selectedVoiceURI;
+        }
+
+        const selectedVoice = practiceVoices.find((voice) => voice.voiceURI === voiceSelect.value);
+        const automaticVoice = practiceVoices[0];
+        if (selectedVoice && !/^en-us(?:-|$)/i.test(selectedVoice.lang)) {
+          voiceNote.textContent = `Using ${selectedVoice.name}, an English voice for ${selectedVoice.lang}. It can help you practice, but it may not sound American.`;
+          return;
+        }
+        if (selectedVoice) {
+          voiceNote.textContent = `Using ${selectedVoice.name}, an installed U.S. English voice. Voice quality depends on your device.`;
+        } else if (automaticVoice && !/^en-us(?:-|$)/i.test(automaticVoice.lang)) {
+          voiceNote.textContent = `No U.S. English voice is available. Playback will use ${automaticVoice.name} (${automaticVoice.lang}) so you can keep practicing; it may sound different from American English. Install an English (United States) voice in your device settings and select Refresh voices to use one.`;
+        } else if (automaticVoice) {
+          voiceNote.textContent = `Automatic selected ${automaticVoice.name}, prioritizing U.S. English and voices marked Natural or Online when available. Voice quality depends on your device.`;
+        } else {
+          voiceNote.textContent = "No English voice is installed, so playback is paused rather than using a mismatched voice. In Windows, open Settings → Time & language → Speech → Manage voices → Add voices, install English (United States), then select Refresh voices.";
+        }
+      }
+
+      voiceSelect.addEventListener("change", refreshPracticeVoices);
+      refreshVoicesButton.addEventListener("click", () => {
+        refreshPracticeVoices();
+        setStatus(practiceVoices.length
+          ? "Voice list refreshed. Choose a voice, then listen again."
+          : "No English voices were found. Install an English voice in your device settings, then select Refresh voices.", practiceVoices.length ? "" : "error");
+      });
+
+      function stopSpeechPlayback() {
+        speechRunId += 1;
+        window.clearTimeout(speechPauseTimeout);
+        window.speechSynthesis?.cancel();
+      }
+
+      function clearRecording() {
+        recordingPlayback.pause();
+        recordingPlayback.removeAttribute("src");
+        recordingPlayback.load();
+        recordingPlayback.hidden = true;
+        if (recordingUrl) {
+          URL.revokeObjectURL(recordingUrl);
+          recordingUrl = undefined;
+        }
+      }
+
+      function stopRecordingStream() {
+        if (recordingStream) {
+          recordingStream.getTracks().forEach((track) => track.stop());
+          recordingStream = undefined;
+        }
+      }
+
+      function updateLesson() {
+        const lesson = currentLesson();
+        const select = practiceMode === "word" ? vocabularySelect : practiceMode === "sentence" ? sentenceSelect : smallTalkSelect;
+        const focus = situationFocus[lesson.situation];
+        wordElement.textContent = lesson.text;
+        wordElement.classList.toggle("sentence", practiceMode !== "word");
+        situationChip.textContent = lesson.situation;
+        lessonTypeChip.textContent = practiceMode === "word" ? "Vocabulary" : practiceMode === "sentence" ? "Sentence practice" : "Conversation practice";
+        lessonLevelChip.textContent = levelNames[lesson.level] || "Unleveled";
+        meaningElement.textContent = practiceMode === "word"
+          ? lesson.meaning
+          : practiceMode === "sentence"
+            ? "Listen, then repeat the sentence."
+            : "Reply naturally, then ask one friendly question.";
+        speechTip.textContent = practiceMode === "word"
+          ? "Notice the strongest syllable, then record and replay. This is practice, not a score."
+          : practiceMode === "small-talk"
+            ? smallTalkTips[select.value] || situationTips[lesson.situation] || "Speak at a comfortable pace, emphasize the main idea, and leave room for the other person."
+            : situationTips[lesson.situation] || "Stress the words that carry your meaning, keep smaller words light, and connect your thoughts naturally.";
+        speechFocusLabel.textContent = practiceMode === "word" ? "Word stress" : focus?.label || "Clear, relaxed speech";
+        speechFocusExample.textContent = practiceMode === "word" ? "Listen for the strongest syllable" : focus?.example || "One thought at a time";
+        speechSourceNote.textContent = "Audio uses your browser's voice; your pronunciation isn't scored.";
+        wordTools.hidden = practiceMode !== "word";
+        if (practiceMode === "word") refreshSavedWordCount();
+        const isCompleted = learningProgress.completedLessons.includes(currentLessonKey());
+        completeLessonButton.disabled = isCompleted;
+        completeLessonButton.textContent = isCompleted ? "Lesson complete ✓" : "Mark lesson complete · +10 XP";
+        conversationPrompt.hidden = practiceMode !== "small-talk";
+        conversationText.textContent = practiceMode === "small-talk" ? lesson.opening : "";
+        responseLabel.textContent = practiceMode === "word" ? "Practice this word" : practiceMode === "sentence" ? "Practice this sentence" : "Your reply";
+        const lessonKind = practiceMode === "word" ? "Word" : practiceMode === "sentence" ? "Sentence" : "Conversation";
+        wordCount.textContent = `${lessonKind} ${select.selectedIndex + 1} of ${select.options.length}`;
+        listenButton.lastChild.textContent = ` ${practiceMode === "small-talk" ? "Hear conversation" : practiceMode === "sentence" ? "Hear the sentence" : "Hear the word"}`;
+        stopSpeechPlayback();
+        clearRecording();
+        setStatus(practiceMode === "word"
+          ? "Listen for the stressed syllable, then record and replay."
+          : practiceMode === "sentence"
+            ? "Listen for one feature, then record and replay."
+            : "Listen to both turns, then record your reply.");
+      }
+
+      vocabularySelect.addEventListener("change", updateLesson);
+      sentenceSelect.addEventListener("change", updateLesson);
+      smallTalkSelect.addEventListener("change", updateLesson);
+      levelSelect.addEventListener("change", () => {
+        if (Object.prototype.hasOwnProperty.call(learningPath, levelSelect.value)) {
+          selectedPathLevel = levelSelect.value;
+          grammarQuestionIndex = 0;
+        }
+        const wasShowingSavedWords = wordFilterSelect.value === "saved";
+        populateVocabularyOptions();
+        populateCatalogSelect(sentenceSelect, sentenceLessons, "sentence");
+        populateCatalogSelect(smallTalkSelect, smallTalkLessons, "small-talk");
+        updateLesson();
+        updateLearningPath();
+        updateGrammarChallenge();
+        if (wasShowingSavedWords && wordFilterSelect.value === "all") {
+          setStatus(`No saved words at ${levelNames[levelSelect.value] || "this level"} yet. Showing all words at this level.`);
+        }
+      });
+      wordFilterSelect.addEventListener("change", () => {
+        const requestedSavedWords = wordFilterSelect.value === "saved";
+        populateVocabularyOptions();
+        updateLesson();
+        if (requestedSavedWords && wordFilterSelect.value === "all") {
+          setStatus("There are no saved words at this level yet. Showing all words at this level.");
+        }
+      });
+      saveWordButton.addEventListener("click", () => {
+        const wordKey = vocabularySelect.value;
+        const wasSaved = savedWords.has(wordKey);
+        if (wasSaved) {
+          savedWords.delete(wordKey);
+        } else {
+          savedWords.add(wordKey);
+        }
+        try {
+          window.localStorage.setItem(savedWordsStorageKey, JSON.stringify([...savedWords]));
+        } catch (error) {
+          if (wasSaved) savedWords.add(wordKey);
+          else savedWords.delete(wordKey);
+          refreshSavedWordCount();
+          setStatus(`Your saved-word list could not be updated: ${error.message}`, "error");
+          return;
+        }
+        if (wordFilterSelect.value === "saved" && wasSaved) populateVocabularyOptions();
+        refreshSavedWordCount();
+        if (wordFilterSelect.value === "saved" && vocabularySelect.options.length === 0) {
+          wordFilterSelect.value = "all";
+          populateVocabularyOptions();
+          updateLesson();
+        }
+        setStatus(savedWords.has(wordKey)
+          ? `Saved “${lessons[wordKey].word}.” Choose Saved words any time to review it.`
+          : `Removed “${lessons[wordKey].word}” from your saved words.`);
+      });
+
+      function setPracticeMode(mode) {
+        if (recorder && recorder.state === "recording") {
+          return;
+        }
+
+        practiceMode = mode;
+        const modes = [
+          { mode: "word", button: wordModeButton, label: wordSelectLabel, instruction: "Choose a word to practice" },
+          { mode: "sentence", button: sentenceModeButton, label: sentenceSelectLabel, instruction: "Choose a sentence to practice" },
+          { mode: "small-talk", button: smallTalkModeButton, label: smallTalkSelectLabel, instruction: "Choose a small-talk conversation" }
+        ];
+        for (const item of modes) {
+          const active = item.mode === mode;
+          item.button.classList.toggle("active", active);
+          item.button.setAttribute("aria-pressed", String(active));
+          item.label.hidden = !active;
+        }
+        wordTools.hidden = mode !== "word";
+        practiceInstruction.textContent = modes.find((item) => item.mode === mode).instruction;
+        updateLesson();
+      }
+
+      wordModeButton.addEventListener("click", () => setPracticeMode("word"));
+      sentenceModeButton.addEventListener("click", () => setPracticeMode("sentence"));
+      smallTalkModeButton.addEventListener("click", () => setPracticeMode("small-talk"));
+
+      listenButton.addEventListener("click", () => {
+        if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+          setStatus("Audio playback is not supported in this browser.", "error");
+          return;
+        }
+
+        refreshPracticeVoices();
+        if (practiceVoices.length === 0) {
+          setStatus("Playback needs an English voice. Install English (United States) in Windows Settings → Time & language → Speech → Manage voices → Add voices, then select Refresh voices.", "error");
+          return;
+        }
+
+        stopSpeechPlayback();
+        const thisSpeechRun = speechRunId;
+        const lesson = currentLesson();
+        const lines = practiceMode === "small-talk" ? [lesson.opening, lesson.reply] : [lesson.text];
+        let lineIndex = 0;
+        const speakNextLine = () => {
+          if (thisSpeechRun !== speechRunId) return;
+          if (lineIndex >= lines.length) {
+            setStatus(practiceMode === "small-talk"
+              ? "Your turn. Record your reply, then try asking a question of your own."
+              : "Your turn. Record your voice, then play it back.");
+            return;
+          }
+
+          const currentLine = lineIndex;
+          const utterance = new SpeechSynthesisUtterance(lines[lineIndex]);
+          lineIndex++;
+          const selectedVoice = practiceVoices.find((voice) => voice.voiceURI === voiceSelect.value);
+          const automaticVoice = practiceVoices[0];
+          utterance.voice = selectedVoice || automaticVoice;
+          utterance.lang = utterance.voice.lang;
+          utterance.rate = Number(speedSelect.value);
+          utterance.onerror = () => setStatus("The practice audio could not be played. Check your audio settings and try again.", "error");
+          utterance.onstart = () => setStatus(practiceMode === "small-talk"
+            ? currentLine === 0 ? "Listen to the conversation starter…" : "Now listen to a possible reply…"
+            : `Listen to the ${practiceMode}, then record yourself saying it.`);
+          utterance.onend = () => {
+            if (thisSpeechRun !== speechRunId) return;
+            if (practiceMode === "small-talk" && lineIndex < lines.length) {
+              setStatus("A short pause… listen for the other speaker.");
+              speechPauseTimeout = window.setTimeout(speakNextLine, 550);
+            } else {
+              speakNextLine();
+            }
+          };
+          window.speechSynthesis.speak(utterance);
+        };
+        speakNextLine();
+      });
+
+      recordButton.addEventListener("click", async () => {
+        if (!navigator.mediaDevices?.getUserMedia || !("MediaRecorder" in window)) {
+          setStatus("Voice recording is not supported here. Open this page in a recent browser using HTTPS or localhost.", "error");
+          return;
+        }
+
+        clearRecording();
+        recordButton.disabled = true;
+        vocabularySelect.disabled = true;
+        sentenceSelect.disabled = true;
+        smallTalkSelect.disabled = true;
+        wordModeButton.disabled = true;
+        sentenceModeButton.disabled = true;
+        smallTalkModeButton.disabled = true;
+        setStatus("Waiting for microphone permission…");
+
+        try {
+          recordingStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recordingChunks = [];
+          const mimeType = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"]
+            .find((type) => MediaRecorder.isTypeSupported(type));
+          recorder = mimeType
+            ? new MediaRecorder(recordingStream, { mimeType })
+            : new MediaRecorder(recordingStream);
+          recorder.addEventListener("dataavailable", (event) => {
+            if (event.data.size > 0) {
+              recordingChunks.push(event.data);
+            }
+          });
+          recorder.addEventListener("error", () => {
+            setStatus("Something went wrong while recording. Check your microphone and try again.", "error");
+          });
+          recorder.addEventListener("stop", () => {
+            const recording = new Blob(recordingChunks, { type: recorder.mimeType || "audio/webm" });
+            stopRecordingStream();
+            stopButton.disabled = true;
+            stopButton.hidden = true;
+            recordButton.disabled = false;
+            vocabularySelect.disabled = false;
+            sentenceSelect.disabled = false;
+            smallTalkSelect.disabled = false;
+            wordModeButton.disabled = false;
+            sentenceModeButton.disabled = false;
+            smallTalkModeButton.disabled = false;
+
+            if (recording.size === 0) {
+              setStatus("No audio was captured. Check your microphone and try again.", "error");
+              return;
+            }
+
+            recordingUrl = URL.createObjectURL(recording);
+            recordingPlayback.src = recordingUrl;
+            recordingPlayback.hidden = false;
+            setStatus("Your recording is ready. Use the audio controls to hear your voice.");
+          });
+
+          recorder.start();
+          stopButton.disabled = false;
+          stopButton.hidden = false;
+          setStatus(`Recording your voice… Say the ${practiceMode}, then select “Stop recording”.`);
+        } catch (error) {
+          stopRecordingStream();
+          stopButton.hidden = true;
+          recordButton.disabled = false;
+          vocabularySelect.disabled = false;
+          sentenceSelect.disabled = false;
+          smallTalkSelect.disabled = false;
+          wordModeButton.disabled = false;
+          sentenceModeButton.disabled = false;
+          smallTalkModeButton.disabled = false;
+          const messages = {
+            NotAllowedError: "Microphone access was blocked. Allow microphone access in your browser settings, then try again.",
+            NotFoundError: "No microphone was found. Connect or enable a microphone, then try again.",
+            NotReadableError: "Your microphone could not be opened. Check whether another app is using it.",
+            SecurityError: "Microphone access requires a secure page. Use HTTPS or localhost.",
+            AbortError: "Microphone access was interrupted. Please try again."
+          };
+          setStatus(messages[error.name] || `Could not start recording: ${error.message}`, "error");
+        }
+      });
+
+      stopButton.addEventListener("click", () => {
+        if (recorder && recorder.state === "recording") {
+          stopButton.disabled = true;
+          setStatus("Saving your recording…");
+          recorder.stop();
+        }
+      });
+
+      recordingPlayback.addEventListener("error", () => {
+        setStatus("Your recording could not be played. Try making a new recording.", "error");
+      });
+
+      if ("speechSynthesis" in window) {
+        refreshPracticeVoices();
+        window.speechSynthesis.addEventListener("voiceschanged", () => {
+          refreshPracticeVoices();
+          if (practiceVoices.length) {
+            setStatus("English voice list updated.");
+          }
+        });
+      }
+
+      try {
+        const storedWords = JSON.parse(window.localStorage.getItem(savedWordsStorageKey) || "[]");
+        if (Array.isArray(storedWords)) {
+          savedWords = new Set(storedWords.filter((key) => typeof key === "string" && Object.prototype.hasOwnProperty.call(lessons, key)));
+        }
+      } catch (error) {
+        savedWordsWarning = `Saved words could not be loaded: ${error.message}`;
+      }
+      try {
+        const storedProgress = JSON.parse(window.localStorage.getItem(learningProgressStorageKey) || "null");
+        if (storedProgress && typeof storedProgress === "object" && !Array.isArray(storedProgress)) {
+          const validLessonKeys = new Set([
+            ...Object.keys(lessons).map((key) => `word:${key}`),
+            ...Object.keys(sentenceLessons).map((key) => `sentence:${key}`),
+            ...Object.keys(smallTalkLessons).map((key) => `small-talk:${key}`)
+          ]);
+          const validGrammarKeys = new Set(Object.keys(grammarQuestions).flatMap((level) =>
+            grammarQuestions[level].map((_, index) => `${level}:${index}`)
+          ));
+          learningProgress = {
+            completedLessons: Array.isArray(storedProgress.completedLessons)
+              ? [...new Set(storedProgress.completedLessons.filter((key) => validLessonKeys.has(key)))]
+              : [],
+            completedGrammar: Array.isArray(storedProgress.completedGrammar)
+              ? [...new Set(storedProgress.completedGrammar.filter((key) => validGrammarKeys.has(key)))]
+              : [],
+            xp: Number.isSafeInteger(storedProgress.xp) && storedProgress.xp >= 0 ? storedProgress.xp : 0,
+            streak: Number.isSafeInteger(storedProgress.streak) && storedProgress.streak >= 0 ? storedProgress.streak : 0,
+            lastPracticeDate: typeof storedProgress.lastPracticeDate === "string"
+              && /^\d{4}-\d{2}-\d{2}$/.test(storedProgress.lastPracticeDate)
+              ? storedProgress.lastPracticeDate
+              : ""
+          };
+        }
+      } catch (error) {
+        learningProgressWarning = `Learning progress could not be loaded: ${error.message}`;
+      }
+      refreshSavedWordCount();
+      populateLessonOptions();
+      updateLesson();
+      updateLearningPath();
+      updateGrammarChallenge();
+      if (savedWordsWarning || learningProgressWarning) {
+        setStatus([savedWordsWarning, learningProgressWarning].filter(Boolean).join(" "), "error");
+      }
+
+      window.addEventListener("beforeunload", () => {
+        stopSpeechPlayback();
+        stopRecordingStream();
+        if (recordingUrl) {
+          URL.revokeObjectURL(recordingUrl);
+        }
+      });
+    </script>
+  </body>
+</html>
